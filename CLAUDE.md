@@ -23,12 +23,15 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 ## Rozhodnutí
 
 - **2026-12-07 – Založení:** samostatné repo kvůli vlastnímu zveřejnění na internetu. Jedno repo pro více hraček, aby se nemuselo zakládat repo pro každou.
+- **2026-12-07 – První hračka: Kolik stojí porada** (`porada/`). Vzhled „účtenka“: papírová barva, strojopisné písmo, jedna červená (razítko). Mince padají a skládají se na hromadu, jejich hodnota odpovídá utraceným penězům (skutečné průměry českých mincí). Režim „zrychlit čas 60×“, aby si to člověk z LinkedInu vyzkoušel hned. Na konci účtenka, razítko „Mohl to být e-mail“, obrázek 1080×1350 (formát na výšku pro LinkedIn) a text ke zkopírování. Bez externích písem (žádné požadavky na cizí servery). Ceny v přirovnáních (káva 65 Kč, pizza 250 Kč, nákup na týden 1 200 Kč, víkend na horách 8 000 Kč) jsou orientační odhady, na účtence je to napsané.
 - **2026-12-07 – Zaměření:** obecné, lehce mimo Lobbio. Hlavně wow efekt. Nápad „Kolik stojí tahle porada“ Petra hodnotí jako dobrý, chce ale vidět i další (viz `docs/napady.md`).
 
 ## Kde jsme skončili
 
-- Repo je založené jen lokálně. Na GitHubu zatím není, čeká na Petřin souhlas (a rozhodnutí veřejné/soukromé).
-- Další krok: vybrat první hračku z `docs/napady.md`.
+- První verze `porada/` hotová a vyzkoušená v prohlížeči (počítač i mobil). Čeká na Petřiny připomínky.
+- Repo je jen lokálně. Na GitHubu zatím není, čeká na Petřin souhlas a rozhodnutí veřejné (GitHub Pages zdarma) / soukromé (Cloudflare Pages).
+- Chybí stránka „Jak to vzniklo“: Petra doplní, kolik času to zabralo a co chce o postupu říct.
+- Lokální náhled: `python -m http.server 8765` ve složce repa, pak http://127.0.0.1:8765/porada/
 
 ## Git
 

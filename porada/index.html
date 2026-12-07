@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kolik stojí tahle porada?</title>
+  <meta name="description" content="Spusť počítadlo na začátku porady. Na konci dostaneš účtenku.">
+  <meta property="og:title" content="Kolik stojí tahle porada?">
+  <meta property="og:description" content="Spusť počítadlo na začátku porady. Na konci dostaneš účtenku.">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="coins" aria-hidden="true"></canvas>
+
+  <!-- 1) Nastavení -->
+  <main id="setup" class="screen is-active">
+    <h1>Kolik stojí<br>tahle porada?</h1>
+    <p class="lead">Spusť počítadlo na začátku porady. Na konci dostaneš účtenku.</p>
+
+    <div class="field">
+      <span class="label" id="people-label">Kolik vás je</span>
+      <div class="stepper" role="group" aria-labelledby="people-label">
+        <button type="button" data-step="-1" aria-label="Ubrat člověka">−</button>
+        <output id="people-out">6</output>
+        <button type="button" data-step="1" aria-label="Přidat člověka">+</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="label" for="rate">Kolik stojí jeden člověk za hodinu</label>
+      <div class="rate">
+        <input id="rate" type="number" inputmode="numeric" min="50" max="20000" step="50" value="450">
+        <span>Kč/h</span>
+      </div>
+      <div class="chips" role="group" aria-label="Rychlá volba">
+        <button type="button" data-rate="250">Brigádníci</button>
+        <button type="button" data-rate="450" class="is-on">Běžný tým</button>
+        <button type="button" data-rate="800">Senioři</button>
+        <button type="button" data-rate="1500">Vedení</button>
+      </div>
+      <p class="hint">Mzda i s odvody, tedy kolik firmu stojí hodina práce. Stačí hrubý odhad.</p>
+    </div>
+
+    <button id="start" class="big">Začít poradu</button>
+    <label class="demo"><input type="checkbox" id="demo"> Jen to zkouším: zrychlit čas 60×</label>
+  </main>
+
+  <!-- 2) Probíhající porada -->
+  <section id="run" class="screen" aria-label="Probíhající porada">
+    <div class="meter">
+      <div id="amount" class="amount">0 Kč</div>
+      <div id="meta" class="meta">0:00:00</div>
+      <div id="speed-badge" class="badge" hidden>čas zrychlený 60×</div>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div class="controls">
+      <button type="button" id="leave">− Někdo odešel</button>
+      <button type="button" id="join">+ Někdo přišel</button>
+      <button type="button" id="pause">Pauza</button>
+      <button type="button" id="stop" class="primary">Ukončit poradu</button>
+    </div>
+  </section>
+
+  <!-- 3) Účtenka -->
+  <section id="end" class="screen" aria-label="Účtenka">
+    <div class="receipt-wrap">
+      <article id="receipt" class="receipt"></article>
+      <div class="actions">
+        <button type="button" id="stamp">Orazítkovat: Mohl to být e-mail</button>
+        <button type="button" id="share" class="primary">Uložit / sdílet účtenku</button>
+        <button type="button" id="copy">Zkopírovat text na LinkedIn</button>
+        <button type="button" id="again" class="link">Nová porada</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="credit">
+    Postavila <a href="https://www.linkedin.com/in/petrahermanova/" target="_blank" rel="noopener">Petra Heřmanová</a> s pomocí AI.
+    Nic se nikam neodesílá, vše běží jen ve tvém prohlížeči.
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

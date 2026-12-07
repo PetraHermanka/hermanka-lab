@@ -4,4 +4,6 @@ Malé hry a aplikace, které jsem postavila s pomocí AI (vibe coding). Klikni a
 
 ## Hračky
 
-Zatím žádná, první se vybírá. Nápady: [docs/napady.md](docs/napady.md).
+- [Kolik stojí tahle porada?](porada/) – počítadlo peněz, které porada stojí. Mince padají naživo, na konci účtenka ke sdílení.
+
+Další nápady: [docs/napady.md](docs/napady.md).
