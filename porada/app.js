@@ -13,6 +13,7 @@ function plural(n, [one, few, many]) {
   if (n >= 2 && n <= 4) return few;
   return many;
 }
+const lidi = (n) => `${n} ${plural(n, ['člověk', 'lidé', 'lidí'])}`;
 function clock(sec) {
   const s = Math.floor(sec), h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
   return `${h}:${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
@@ -23,38 +24,79 @@ function duration(sec) {
   const h = Math.floor(min / 60), m = min % 60;
   return m ? `${h} h ${m} min` : `${h} ${plural(h, ['hodinu', 'hodiny', 'hodin'])}`;
 }
+function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 /* ---------- Stav ---------- */
+const DEMO_SPEED = 60;          // ukázka: hodina za minutu
+const DEMO_LENGTH = 3600;       // ukázka skončí po hodině porady
+
+const roles = [
+  { name: 'Brigádníci', rate: 250, count: 0 },
+  { name: 'Tým', rate: 450, count: 4 },
+  { name: 'Senioři', rate: 800, count: 2 },
+  { name: 'Vedení', rate: 1500, count: 0 },
+];
 const state = {
-  people: 6, rate: 450, speed: 1,
+  demo: false, speed: 1,
   running: false, paused: false,
   elapsed: 0, cost: 0, pending: 0,
-  joined: 0, left: 0, maxPeople: 6,
+  joined: 0, left: 0,
   startedAt: null, toastIdx: 0, hourShown: false,
-  stamped: false,
 };
+const people = () => roles.reduce((s, r) => s + r.count, 0);
+const perHour = () => roles.reduce((s, r) => s + r.count * r.rate, 0);
 
-/* ---------- Nastavení ---------- */
-const peopleOut = $('#people-out');
-const rateIn = $('#rate');
-document.querySelectorAll('[data-step]').forEach((b) =>
-  b.addEventListener('click', () => {
-    state.people = Math.min(200, Math.max(1, state.people + Number(b.dataset.step)));
-    peopleOut.textContent = state.people;
-  }));
-document.querySelectorAll('[data-rate]').forEach((b) =>
-  b.addEventListener('click', () => {
-    rateIn.value = b.dataset.rate;
-    markChip();
-  }));
-rateIn.addEventListener('input', markChip);
-function markChip() {
-  document.querySelectorAll('[data-rate]').forEach((b) => b.classList.toggle('is-on', b.dataset.rate === rateIn.value));
+/* ---------- Nastavení: role ---------- */
+const rolesEl = $('#roles');
+function renderRoles() {
+  rolesEl.innerHTML = roles.map((r, i) => `
+    <div class="role${r.count ? '' : ' is-zero'}" data-i="${i}">
+      <input class="role-name" value="${esc(r.name)}" aria-label="Název role" maxlength="24">
+      <div class="stepper" role="group" aria-label="Počet: ${esc(r.name)}">
+        <button type="button" data-d="-1" aria-label="Ubrat">−</button>
+        <output>${r.count}</output>
+        <button type="button" data-d="1" aria-label="Přidat">+</button>
+      </div>
+      <label class="role-rate"><input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Sazba: ${esc(r.name)}"> Kč/h</label>
+    </div>`).join('');
+  renderSummary();
 }
+function renderSummary() {
+  const n = people();
+  $('#summary').textContent = n ? `${lidi(n)} · ${kc(perHour())} za hodinu` : 'Přidej aspoň jednoho člověka.';
+  $('#start').disabled = $('#demo').disabled = n === 0;
+}
+rolesEl.addEventListener('click', (e) => {
+  const b = e.target.closest('[data-d]');
+  if (!b) return;
+  const i = Number(b.closest('.role').dataset.i);
+  roles[i].count = Math.min(99, Math.max(0, roles[i].count + Number(b.dataset.d)));
+  const row = b.closest('.role');
+  row.querySelector('output').textContent = roles[i].count;
+  row.classList.toggle('is-zero', roles[i].count === 0);
+  renderSummary();
+});
+rolesEl.addEventListener('input', (e) => {
+  const row = e.target.closest('.role');
+  if (!row) return;
+  const r = roles[Number(row.dataset.i)];
+  if (e.target.classList.contains('role-name')) r.name = e.target.value.trim() || 'Bez názvu';
+  else { const v = Number(e.target.value); r.rate = Number.isFinite(v) && v >= 0 ? Math.min(20000, v) : 0; }
+  renderSummary();
+});
+$('#add-role').addEventListener('click', () => {
+  if (roles.length >= 8) return;
+  roles.push({ name: 'Nová role', rate: 600, count: 1 });
+  renderRoles();
+  const inputs = rolesEl.querySelectorAll('.role-name');
+  inputs[inputs.length - 1].select();
+});
 
 function show(id) {
   document.querySelectorAll('.screen').forEach((s) => s.classList.toggle('is-active', s.id === id));
   document.body.classList.toggle('running', id === 'run');
+  document.body.classList.toggle('dark', id !== 'setup');
+  document.body.classList.toggle('on-end', id === 'end');
 }
 
 /* ---------- Porada ---------- */
@@ -66,58 +108,90 @@ async function keepAwake(on) {
   } catch { /* nevadí, jen nepůjde držet displej rozsvícený */ }
 }
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible' && state.running && !state.paused) keepAwake(true);
+  if (document.visibilityState === 'visible' && state.running && !state.paused && !state.demo) keepAwake(true);
 });
 
-$('#start').addEventListener('click', () => {
-  const r = Number(rateIn.value);
-  state.rate = Number.isFinite(r) && r > 0 ? Math.min(20000, r) : 450;
-  state.speed = $('#demo').checked ? 60 : 1;
+function startMeeting(demo) {
+  if (!people()) return;
+  for (const r of roles) Object.assign(r, { start: r.count, max: r.count, cost: 0 });
   Object.assign(state, {
+    demo, speed: demo ? DEMO_SPEED : 1,
     running: true, paused: false, elapsed: 0, cost: 0, pending: 0,
-    joined: 0, left: 0, maxPeople: state.people, startedAt: new Date(),
-    toastIdx: 0, hourShown: false, stamped: false,
+    joined: 0, left: 0, startedAt: new Date(), toastIdx: 0, hourShown: false,
   });
   coins.length = 0;
-  $('#speed-badge').hidden = state.speed === 1;
+  const mode = $('#mode');
+  mode.className = 'mode' + (demo ? ' is-demo' : '');
+  mode.innerHTML = demo
+    ? '<b>Ukázka</b> · hodina porady za minutu'
+    : '<i class="dot"></i> Měří se skutečný čas porady';
   $('#pause').textContent = 'Pauza';
   $('#pause').classList.remove('is-on');
+  closeSheet();
   show('run');
-  keepAwake(true);
-  toast('Porada začala. Peníze tečou.');
+  if (!demo) keepAwake(true);
+  toast(demo ? 'Takhle to vypadá. Za minutu uvidíš účtenku.' : 'Porada začala. Hodně štěstí.');
+}
+$('#start').addEventListener('click', () => startMeeting(false));
+$('#demo').addEventListener('click', () => startMeeting(true));
+
+/* Kdo přišel / odešel: výběr role */
+let sheetMode = null;
+function openSheet(mode) {
+  if (sheetMode === mode) { closeSheet(); return; }
+  sheetMode = mode;
+  const list = roles.map((r, i) => [r, i]).filter(([r]) => mode === 'join' || r.count > 0);
+  if (mode === 'leave' && people() <= 1) { toast('Někdo tu zůstat musí.'); closeSheet(); return; }
+  $('#sheet-title').textContent = mode === 'join' ? 'Kdo přišel?' : 'Kdo odešel?';
+  $('#sheet-roles').innerHTML = list.map(([r, i]) =>
+    `<button type="button" data-role="${i}">${esc(r.name)} <span>${r.count}</span></button>`).join('');
+  $('#sheet').hidden = false;
+  $('#join').classList.toggle('is-on', mode === 'join');
+  $('#leave').classList.toggle('is-on', mode === 'leave');
+}
+function closeSheet() {
+  sheetMode = null;
+  $('#sheet').hidden = true;
+  $('#join').classList.remove('is-on');
+  $('#leave').classList.remove('is-on');
+}
+$('#join').addEventListener('click', () => openSheet('join'));
+$('#leave').addEventListener('click', () => openSheet('leave'));
+$('#sheet-roles').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-role]');
+  if (!b) return;
+  const r = roles[Number(b.dataset.role)];
+  if (sheetMode === 'join') {
+    r.count++; r.max = Math.max(r.max, r.count); state.joined++;
+    toast(`Vítej na poradě. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
+  } else {
+    r.count--; state.left++;
+    toast(`Někdo musel jít. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
+  }
+  closeSheet();
 });
 
-$('#join').addEventListener('click', () => {
-  state.people++; state.joined++;
-  state.maxPeople = Math.max(state.maxPeople, state.people);
-  toast(plural(state.joined, ['Někdo přišel pozdě. Vítej.', 'Další opozdilec.', 'Už je to spíš konference.']));
-});
-$('#leave').addEventListener('click', () => {
-  if (state.people <= 1) return;
-  state.people--; state.left++;
-  toast('Někdo utekl. Šťastlivec.');
-});
 $('#pause').addEventListener('click', () => {
   state.paused = !state.paused;
   $('#pause').textContent = state.paused ? 'Pokračovat' : 'Pauza';
   $('#pause').classList.toggle('is-on', state.paused);
-  if (state.paused) toast('Pauza na kafe. Počítadlo stojí.');
+  if (state.paused) toast('Pauza. Počítadlo stojí.');
 });
 $('#stop').addEventListener('click', endMeeting);
 
-window.addEventListener('beforeunload', (e) => { if (state.running) e.preventDefault(); });
+window.addEventListener('beforeunload', (e) => { if (state.running && !state.demo) e.preventDefault(); });
 
-/* Hlášky podle utracené částky */
+/* Hlášky podle částky: jen konstatují, nehodnotí */
 const MILESTONES = [
-  [65, 'Právě jste propili jednu kávu.'],
-  [300, 'Tohle už by byl oběd pro dva.'],
-  [1000, 'První tisícovka. Někdo pořád sdílí špatnou obrazovku.'],
-  [2500, 'Kdo vlastně svolal tuhle poradu?'],
-  [5000, 'Pět tisíc. Zápis z porady by měl být hodně dobrý.'],
-  [10000, 'Deset tisíc. A pořád jste u bodu 2.'],
-  [25000, 'Tahle porada by si zasloužila vlastní rozpočtovou kapitolu.'],
-  [50000, 'Padesát tisíc. Gratuluju, tohle už je investiční akce.'],
-  [100000, 'Sto tisíc. Možná zkusit e-mail?'],
+  [65, 'Právě to vyšlo na jednu kávu.'],
+  [300, 'Teď už na oběd pro dva.'],
+  [1000, 'První tisícovka.'],
+  [2500, 'Dva a půl tisíce. Čas letí.'],
+  [5000, 'Pět tisíc korun společného času.'],
+  [10000, 'Deset tisíc. Pořádná porada.'],
+  [25000, 'Dvacet pět tisíc. Tohle už je velká investice času.'],
+  [50000, 'Padesát tisíc. Respekt.'],
+  [100000, 'Sto tisíc. Tohle se jen tak nevidí.'],
 ];
 let toastTimer;
 function toast(text) {
@@ -150,7 +224,7 @@ function resize() {
   W = window.innerWidth; H = window.innerHeight;
   canvas.width = Math.round(W * DPR); canvas.height = Math.round(H * DPR);
   R0 = Math.max(10, Math.min(22, W / 34));
-  // pila mincí smí zabrat zhruba spodní třetinu obrazovky
+  // hromada mincí smí zabrat zhruba spodní třetinu obrazovky
   maxCoins = Math.min(700, Math.floor((W * H * 0.34 * 0.82) / (Math.PI * R0 * R0)));
   for (const d of DENOMS) sprites[d] = makeSprite(d, radius(d));
   const k = R0 / oldR0;
@@ -195,7 +269,7 @@ function spawn(d) {
 
 // Jakou minci pustit: tak, aby jich padalo zhruba 3 za vteřinu
 function pickDenom() {
-  const perSec = (state.people * state.rate * state.speed) / 3600;
+  const perSec = (perHour() * state.speed) / 3600;
   let i = 0;
   while (i < DENOMS.length - 1 && DENOMS[i + 1] <= perSec / 3) i++;
   const roll = Math.random(); // většinou ta největší, občas drobné
@@ -272,8 +346,10 @@ function frame(now) {
   last = now;
 
   if (state.running && !state.paused) {
-    const meet = dt * state.speed;
-    const spent = meet * state.people * state.rate / 3600;
+    let meet = dt * state.speed;
+    if (state.demo) meet = Math.min(meet, DEMO_LENGTH - state.elapsed);
+    let spent = 0;
+    for (const r of roles) { const c = meet * r.count * r.rate / 3600; r.cost += c; spent += c; }
     state.elapsed += meet; state.cost += spent; state.pending += spent;
 
     const [d, dMax] = pickDenom();
@@ -282,13 +358,13 @@ function frame(now) {
     while (state.pending >= d && n < 4) { spawn(d); state.pending -= d; n++; }
 
     amountEl.textContent = money2.format(state.cost) + ' Kč';
-    const perMin = state.people * state.rate / 60;
-    metaEl.textContent = `${clock(state.elapsed)} · ${state.people} ${plural(state.people, ['člověk', 'lidi', 'lidí'])} · ${kc(perMin)}/min`;
+    metaEl.textContent = `${clock(state.elapsed)} · ${lidi(people())} · ${kc(perHour() / 60)}/min`;
 
     while (state.toastIdx < MILESTONES.length && state.cost >= MILESTONES[state.toastIdx][0]) {
       toast(MILESTONES[state.toastIdx][1]); state.toastIdx++;
     }
-    if (!state.hourShown && state.elapsed >= 3600) { state.hourShown = true; toast('Hodina. Káva už došla.'); }
+    if (!state.demo && !state.hourShown && state.elapsed >= 3600) { state.hourShown = true; toast('Hodina za vámi.'); }
+    if (state.demo && state.elapsed >= DEMO_LENGTH) endMeeting();
   }
 
   physics(Math.min(dt, 0.1));
@@ -304,10 +380,9 @@ const THINGS = [ // orientační ceny
   [8000, ['víkend na horách', 'víkendy na horách', 'víkendů na horách']],
 ];
 const OUTROS = [
-  'Zápis pošle ten, kdo poradu svolal.',
-  'Děkujeme, že jste přišli. Příště stačí e-mail?',
-  'Akční body: 0. Další porada: příští týden.',
-  'Tato porada mohla být jedna zpráva v chatu.',
+  'Děkujeme za společný čas.',
+  'Čas je taky rozpočet.',
+  'Účtenku si uschovejte pro plánování příští porady.',
 ];
 
 function compare(cost) {
@@ -327,14 +402,17 @@ function buildLines() {
   const date = s.startedAt.toLocaleDateString('cs-CZ', { day: 'numeric', month: 'numeric', year: 'numeric' });
   const time = s.startedAt.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
   const L = [
-    { t: 'title', text: 'ÚČTENKA ZA PORADU' },
-    { t: 'center', text: `${date} · začátek ${time}` },
+    { t: 'title', text: s.demo ? 'UKÁZKOVÁ ÚČTENKA' : 'ÚČTENKA ZA PORADU' },
+    { t: 'center', text: s.demo ? 'hodina porady za minutu' : `${date} · začátek ${time}` },
     { t: 'hr' },
-    { t: 'row', l: 'Účastníci', r: String(s.maxPeople) },
   ];
-  if (s.joined) L.push({ t: 'row', l: 'Přišli pozdě', r: String(s.joined) });
-  if (s.left) L.push({ t: 'row', l: 'Utekli dřív', r: String(s.left) });
-  L.push({ t: 'row', l: 'Sazba na osobu', r: `${money0.format(s.rate)} Kč/h` });
+  for (const r of roles) {
+    if (!r.max) continue;
+    L.push({ t: 'row', l: `${r.max}× ${r.name}`, r: kc(r.cost) });
+    L.push({ t: 'sub', text: `${money0.format(r.rate)} Kč/h na osobu` });
+  }
+  if (s.joined) L.push({ t: 'row', l: 'Přišli během porady', r: String(s.joined) });
+  if (s.left) L.push({ t: 'row', l: 'Odešli dřív', r: String(s.left) });
   L.push({ t: 'row', l: 'Délka', r: clock(s.elapsed) });
   L.push({ t: 'hr' });
   L.push({ t: 'total', l: 'CELKEM', r: kc(s.cost) });
@@ -344,16 +422,15 @@ function buildLines() {
     L.push({ t: 'text', text: `To je jako ${cmp[0]}` });
     if (cmp[1]) L.push({ t: 'text', text: `nebo ${cmp[1]}.` });
   } else {
-    L.push({ t: 'text', text: 'Ani na kafe. Krátká porada je dobrá porada.' });
+    L.push({ t: 'text', text: 'Ani na kafe. Rychlá porada.' });
   }
-  L.push({ t: 'note', text: 'Ceny jsou orientační, sazba je odhad.' });
-  if (s.speed > 1) L.push({ t: 'note', text: `Čas zrychlený ${s.speed}×, jen zkouška.` });
+  L.push({ t: 'note', text: 'Ceny jsou orientační, sazby jsou odhad.' });
   L.push({ t: 'gap' });
   L.push({ t: 'center', text: OUTROS[Math.floor(Math.random() * OUTROS.length)] });
   return L;
 }
+const stampText = () => (state.demo ? 'UKÁZKA' : 'ZAPLACENO');
 
-function esc(s) { return s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 function renderReceipt() {
   const html = receiptLines.map((x) => {
     switch (x.t) {
@@ -361,46 +438,49 @@ function renderReceipt() {
       case 'center': return `<div class="c">${esc(x.text)}</div>`;
       case 'hr': return '<hr>';
       case 'row': return `<div class="row"><span>${esc(x.l)}</span><span>${esc(x.r)}</span></div>`;
-      case 'total': return `<div class="row total"><span>${esc(x.l)}</span><b>${esc(x.r)}</b></div>`;
+      case 'sub': return `<div class="sub">${esc(x.text)}</div>`;
+      case 'total': return `<div class="row total"><span>${esc(x.l)}</span><b>${esc(x.r)}</b><span class="stamp">${stampText()}</span></div>`;
       case 'text': return `<div>${esc(x.text)}</div>`;
       case 'note': return `<div class="note">${esc(x.text)}</div>`;
       case 'gap': return '<div>&nbsp;</div>';
       default: return '';
     }
   }).join('');
-  $('#receipt').innerHTML = html + (state.stamped ? '<div class="stamp">Mohl to být<br>e-mail</div>' : '');
+  $('#receipt').innerHTML = html;
 }
 
 function endMeeting() {
+  if (!state.running) return;
   state.running = false;
   keepAwake(false);
+  closeSheet();
   $('#toast').classList.remove('show');
   receiptLines = buildLines();
-  state.stamped = false;
-  $('#stamp').textContent = 'Orazítkovat: Mohl to být e-mail';
   renderReceipt();
   const r = $('#receipt');
   r.style.animation = 'none'; void r.offsetWidth; r.style.animation = '';
+  $('#try-real').hidden = !state.demo;
   show('end');
 }
 
-$('#stamp').addEventListener('click', () => {
-  state.stamped = !state.stamped;
-  $('#stamp').textContent = state.stamped ? 'Sundat razítko' : 'Orazítkovat: Mohl to být e-mail';
-  renderReceipt();
-  if (state.stamped && navigator.vibrate) navigator.vibrate(30);
-});
-
-$('#again').addEventListener('click', () => { coins.length = 0; show('setup'); });
+function backToSetup() {
+  for (const r of roles) r.count = r.start ?? r.count; // vrátit složení ze začátku porady
+  coins.length = 0;
+  renderRoles();
+  show('setup');
+}
+$('#again').addEventListener('click', backToSetup);
+$('#try-real').addEventListener('click', backToSetup);
 
 function shareUrl() {
   return location.protocol.startsWith('http') ? location.origin + location.pathname : '';
 }
 function shareText() {
   const cmp = compare(state.cost);
-  let t = `Tahle porada trvala ${duration(state.elapsed)} a stála ${kc(state.cost)}.`;
+  let t = state.demo
+    ? `Hodinová porada s ${lidi(people())} by stála ${kc(state.cost)}.`
+    : `Tahle porada trvala ${duration(state.elapsed)} a stála ${kc(state.cost)}.`;
   if (cmp.length) t += ` To je jako ${cmp[0]}.`;
-  if (state.stamped) t += ' Mohl to být e-mail.';
   const url = shareUrl();
   if (url) t += `\n\nSpočítej si tu svoji: ${url}`;
   return t.replace(/ /g, ' ');
@@ -424,12 +504,18 @@ function flash(btn, text) {
 }
 
 /* Obrázek účtenky 1080×1350 (formát na výšku pro LinkedIn) */
+function cssVar(name, el = document.body) { return getComputedStyle(el).getPropertyValue(name).trim(); }
 function receiptImage() {
   const IW = 1080, IH = 1350;
+  const C = {
+    bg: cssVar('--bg'), head: cssVar('--ink'), foot: cssVar('--muted'),
+    ink: cssVar('--ink', $('#receipt')), muted: cssVar('--muted', $('#receipt')),
+    line: cssVar('--line', $('#receipt')), paper: cssVar('--receipt'), accent: cssVar('--accent'),
+  };
   const c = document.createElement('canvas');
   c.width = IW; c.height = IH;
   const g = c.getContext('2d');
-  g.fillStyle = '#f4f0e6'; g.fillRect(0, 0, IW, IH);
+  g.fillStyle = C.bg; g.fillRect(0, 0, IW, IH);
 
   // mince z obrazovky jako pozadí
   if (W && H) {
@@ -437,24 +523,24 @@ function receiptImage() {
     g.drawImage(canvas, (IW - W * k) / 2, IH - H * k, W * k, H * k);
   }
 
-  const mono = 'Consolas, "Cascadia Mono", Menlo, ui-monospace, monospace';
-  const serif = '"Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif';
-  g.fillStyle = '#1d1b17';
-  g.font = `700 76px ${serif}`;
+  const mono = cssVar('--mono');
+  const head = cssVar('--head');
+  g.fillStyle = C.head;
+  g.font = `900 80px ${head}`;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText('Kolik stojí', 90, 150);
   g.fillText('tahle porada?', 90, 232);
 
   const lh = 46, rw = 760, rx = (IW - rw) / 2, pad = 48;
-  const heights = { title: 54, hr: 34, total: 74, gap: 26, note: 38 };
+  const heights = { title: 54, hr: 34, total: 74, gap: 26, note: 38, sub: 34 };
   let rh = pad * 2;
   for (const x of receiptLines) rh += heights[x.t] || lh;
   const ry = Math.max(290, (IH - rh) / 2 + 60);
 
   // papír se zubatým spodkem
   g.save();
-  g.shadowColor = 'rgba(29,27,23,.22)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
-  g.fillStyle = '#fffdf8';
+  g.shadowColor = 'rgba(0,0,0,.2)'; g.shadowBlur = 40; g.shadowOffsetY = 14;
+  g.fillStyle = C.paper;
   g.beginPath();
   g.moveTo(rx, ry); g.lineTo(rx + rw, ry); g.lineTo(rx + rw, ry + rh);
   const zz = 20;
@@ -462,39 +548,43 @@ function receiptImage() {
   g.closePath(); g.fill();
   g.restore();
 
-  let y = ry + pad;
-  const L = rx + pad, R = rx + rw - pad, C = rx + rw / 2;
+  let y = ry + pad, totalY = ry + rh / 2;
+  const L = rx + pad, R = rx + rw - pad, CX = rx + rw / 2;
   for (const x of receiptLines) {
     const h = heights[x.t] || lh;
-    g.fillStyle = '#1d1b17';
-    if (x.t === 'title') { g.font = `700 36px ${mono}`; g.textAlign = 'center'; g.fillText(x.text, C, y + 36); }
-    else if (x.t === 'center') { g.font = `26px ${mono}`; g.fillStyle = '#6b655a'; g.textAlign = 'center'; g.fillText(x.text, C, y + 32, rw - pad * 2); }
+    g.fillStyle = C.ink;
+    if (x.t === 'title') { g.font = `700 36px ${mono}`; g.textAlign = 'center'; g.fillText(x.text, CX, y + 36); }
+    else if (x.t === 'center') { g.font = `26px ${mono}`; g.fillStyle = C.muted; g.textAlign = 'center'; g.fillText(x.text, CX, y + 32, rw - pad * 2); }
     else if (x.t === 'hr') {
-      g.strokeStyle = '#d8d0bf'; g.lineWidth = 3; g.setLineDash([10, 8]);
+      g.strokeStyle = C.line; g.lineWidth = 3; g.setLineDash([10, 8]);
       g.beginPath(); g.moveTo(L, y + h / 2); g.lineTo(R, y + h / 2); g.stroke(); g.setLineDash([]);
     } else if (x.t === 'row') {
-      g.font = `30px ${mono}`; g.textAlign = 'left'; g.fillText(x.l, L, y + 34);
-      g.textAlign = 'right'; g.fillText(x.r, R, y + 34);
-    } else if (x.t === 'total') {
+      g.font = `30px ${mono}`; g.textAlign = 'right'; g.fillText(x.r, R, y + 34);
+      const rWidth = g.measureText(x.r).width;
+      g.textAlign = 'left'; g.fillText(x.l, L, y + 34, R - L - rWidth - 24);
+    } else if (x.t === 'sub') { g.font = `24px ${mono}`; g.fillStyle = C.muted; g.textAlign = 'left'; g.fillText(x.text, L, y + 22); }
+    else if (x.t === 'total') {
+      totalY = y + 40;
       g.font = `700 30px ${mono}`; g.textAlign = 'left'; g.fillText(x.l, L, y + 54);
       g.font = `700 60px ${mono}`; g.textAlign = 'right'; g.fillText(x.r, R, y + 56);
     } else if (x.t === 'text') { g.font = `30px ${mono}`; g.textAlign = 'left'; g.fillText(x.text, L, y + 34, rw - pad * 2); }
-    else if (x.t === 'note') { g.font = `24px ${mono}`; g.fillStyle = '#6b655a'; g.textAlign = 'left'; g.fillText(x.text, L, y + 28); }
+    else if (x.t === 'note') { g.font = `24px ${mono}`; g.fillStyle = C.muted; g.textAlign = 'left'; g.fillText(x.text, L, y + 28); }
     y += h;
   }
 
-  if (state.stamped) {
-    g.save();
-    g.translate(C, ry + rh * 0.55); g.rotate(-14 * Math.PI / 180);
-    g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = '#c8321d';
-    g.lineWidth = 9; g.strokeRect(-250, -95, 500, 190);
-    g.font = '800 66px system-ui, "Segoe UI", sans-serif'; g.textAlign = 'center';
-    g.fillText('MOHL TO BÝT', 0, -12); g.fillText('E-MAIL', 0, 62);
-    g.restore();
-  }
+  // razítko
+  g.save();
+  g.font = `900 44px ${cssVar('--sans')}`;
+  const sw = g.measureText(stampText()).width + 44;
+  g.translate(R - sw / 2 - 18, totalY + 96); g.rotate(-10 * Math.PI / 180);
+  g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = C.accent;
+  g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.lineWidth = 6; g.strokeRect(-sw / 2, -36, sw, 72);
+  g.fillText(stampText(), 0, 3);
+  g.restore();
 
-  g.fillStyle = '#f4f0e6'; g.fillRect(0, IH - 84, IW, 84);
-  g.fillStyle = '#6b655a'; g.font = `24px ${mono}`; g.textAlign = 'center';
+  g.fillStyle = C.bg; g.fillRect(0, IH - 84, IW, 84);
+  g.fillStyle = C.foot; g.font = `600 26px ${cssVar('--sans')}`; g.textAlign = 'center';
   const host = location.protocol.startsWith('http') ? location.host + location.pathname.replace(/index\.html$/, '') : '';
   g.fillText(host ? `Spočítej si svoji: ${host}` : 'Kolik stojí tahle porada?', IW / 2, IH - 40);
   return new Promise((res) => c.toBlob(res, 'image/png'));
@@ -502,6 +592,7 @@ function receiptImage() {
 
 $('#share').addEventListener('click', async () => {
   const btn = $('#share');
+  if (document.fonts) await document.fonts.ready;
   const blob = await receiptImage();
   if (!blob) return;
   const file = new File([blob], 'uctenka-za-poradu.png', { type: 'image/png' });
@@ -518,6 +609,7 @@ $('#share').addEventListener('click', async () => {
 });
 
 /* ---------- Start ---------- */
+renderRoles();
 resize();
 window.addEventListener('resize', resize);
 requestAnimationFrame(frame);
