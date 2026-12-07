@@ -2,7 +2,19 @@
 
 ## Kde jsme skončili
 
-Stav k 7. 12. 2026: hra „Kolik stojí porada“ (2. verze) je hotová a veřejně běží na https://petrahermanka.github.io/hermanka-lab/porada/. Repo je veřejné: https://github.com/PetraHermanka/hermanka-lab. Každý push do `main` se na webu objeví za 1–2 minuty.
+**2026-12-07** · session `3db8c092-66fa-4da2-9cca-3689ad8f140d` · větev `main` @ `b7dae82` · prompty 30/30
+
+**Na čem se dělalo:** Založení repa `hermanka-lab` a první hra „Kolik stojí tahle porada?“ jako reference na LinkedIn. Hra i stránka „Jak to vzniklo“ jsou veřejně na https://petrahermanka.github.io/hermanka-lab/porada/ .
+
+**Rozdělané:** v repu nic, vše commitnuté a nahrané. Mimo repo běží session „Odkaz na hru Kolik stojí porada z webu“ v repu `web-hermanka` (navrhne Petře, kam dát odkaz na hru na osobním webu).
+
+**První krok příště:** zeptat se Petry, jestli už jde v Active24 uložit CNAME záznam `lab` → `petrahermanka.github.io.`; pak postup v „Další krok“ níže.
+
+**Důsledky dnešních rozhodnutí:** návštěvníkům vykáme, nic nehodnotíme, vzhled podle Petřiny značky (barvy volně, Nunito držet), písmo jen z repa (`fonts/`), žádné cizí servery. Platí i pro další hry (`CLAUDE.md` → Zásady a Rozhodnutí). Odkaz „Petra Heřmanová“ v patičce vede na www.petrahermanova.cz, která zatím neběží.
+
+**Čeká na uživatele:** aktivace domény petrahermanova.cz v Active24 a uložení CNAME záznamu (Petra doménu založila 7. 12. 2026 ve 13:4x, Active24 hlásilo „DnsRecord model s id=petrahermanova.cz nenalezen“). Výsledek session ve `web-hermanka`.
+
+**Neověřeno:** plynulost mincí a bankovek na skutečném telefonu (testovací prohlížeč běžel na ~3 snímky/s). Sdílení obrázku přes systémové menu telefonu (testováno jen vytvoření obrázku). Čas „~12:00“ u zadání na stránce „Jak to vzniklo“ je odhad. Meze předávky: nečtené bloky myšlení (86), 3 obrázky od Petry (paleta, 2× Active24) jsou popsané v textu.
 
 ## Další krok
 

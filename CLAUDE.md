@@ -31,7 +31,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 ## Rozhodnutí
 
 - **2026-12-07 – Založení:** samostatné repo kvůli vlastnímu zveřejnění na internetu. Jedno repo pro více hraček, aby se nemuselo zakládat repo pro každou.
-- **2026-12-07 – První hračka: Kolik stojí porada** (`porada/`). Vzhled „účtenka“: papírová barva, strojopisné písmo, jedna červená (razítko). Mince padají a skládají se na hromadu, jejich hodnota odpovídá utraceným penězům (skutečné průměry českých mincí). Režim „zrychlit čas 60×“, aby si to člověk z LinkedInu vyzkoušel hned. Na konci účtenka, razítko „Mohl to být e-mail“, obrázek 1080×1350 (formát na výšku pro LinkedIn) a text ke zkopírování. Ceny v přirovnáních (káva 65 Kč, pizza 250 Kč, nákup na týden 1 200 Kč, víkend na horách 8 000 Kč) jsou orientační odhady, na účtence je to napsané.
+- **2026-12-07 – První hračka: Kolik stojí porada** (`porada/`). *1. verze, vzhled, razítko a 60× ukázku přebila 2. verze níže.* Vzhled „účtenka“: papírová barva, strojopisné písmo, jedna červená (razítko). Mince padají a skládají se na hromadu, jejich hodnota odpovídá utraceným penězům (skutečné průměry českých mincí). Režim „zrychlit čas 60×“, aby si to člověk z LinkedInu vyzkoušel hned. Na konci účtenka, razítko „Mohl to být e-mail“, obrázek 1080×1350 (formát na výšku pro LinkedIn) a text ke zkopírování. Ceny v přirovnáních (káva 65 Kč, pizza 250 Kč, nákup na týden 1 200 Kč, víkend na horách 8 000 Kč) jsou orientační odhady, na účtence je to napsané.
 - **2026-12-07 – Porada, 2. verze (Petřiny připomínky):**
   - Víc rolí najednou (Brigádníci, Tým, Senioři, Vedení + vlastní), každá s počtem a sazbou. Účtenka po rolích.
   - Nehodnotit: pryč razítko „Mohl to být e-mail“, „Akční body: 0“ a shazující hlášky. Hlášky jen konstatují. Razítko je automatické: ZAPLACENO (ostrá porada) / UKÁZKA.
@@ -48,7 +48,15 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 
 ## Kde jsme skončili
 
-Aktuální stav a další kroky jsou v `docs/todo.md`. Na začátku session ho přečti a navaž na „Další krok“.
+Na začátku session si přečti `docs/todo.md` → `## Kde jsme skončili` a navaž na první krok.
+
+## Záludnosti
+
+- **Push:** `gh` má aktivní pracovní účet Lobbia. Pushuj jednorázovým tokenem osobního účtu (postup v `CLAUDE.md` repa `hermanka-workspace`, v této session ověřeno 7. 12. 2026). Veřejné repo a Pages se zakládají přes `$env:GH_TOKEN = gh auth token -u PetraHermanka` jen pro jeden příkaz, `gh auth switch` neměnit.
+- **Lokální náhled drží starou verzi:** prohlížeč si pamatuje `app.js` a `style.css`. Před kontrolou změny stáhnout znovu (`fetch('app.js',{cache:'reload'})` a reload), jinak se zdá, že změna nefunguje.
+- **Panel prohlížeče v aplikaci někdy běží jen na ~3 snímky za vteřinu.** Mince pak visí ve vzduchu. Není to chyba hry; plynulost ověřit na skutečném telefonu.
+- **Canva značku přes AI neotevře** (kontrola proti robotům Cloudflare). Barvy a písmo si říct od Petry (screenshot).
+- **Vlastní doménu v GitHub Pages nastavit až po funkčním DNS**, jinak github.io přesměruje na nefunkční adresu (postup v `docs/todo.md`).
 
 ## Git
 
