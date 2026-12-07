@@ -15,7 +15,7 @@ Stav k 7. 12. 2026: hra „Kolik stojí porada“ (2. verze) je hotová a veřej
 ## Potom
 
 - Projít hru na skutečném mobilu (plynulost mincí a bankovek se v omezeném prohlížeči nedala ověřit).
-- Stránka „Jak to vzniklo“: Petra doplní, kolik času to zabralo a co chce o postupu říct.
+- Stránka „Jak to vzniklo“ (`porada/jak-to-vzniklo.html`): návrh hotový 7. 12. 2026, čeká na Petřino schválení textu, pak nahrát. Časy jsou z uložených verzí v gitu, „~12:00“ u zadání je odhad.
 - Odkaz na hru z osobního webu (repo `web-hermanka`).
 - Odkaz „Petra Heřmanová“ v patičce hry vede na www.petrahermanova.cz. Dokud web neběží, končí chybou: buď web spustit, nebo dočasně vrátit LinkedIn.
 - Další hračka ze zásobníku `docs/napady.md`.

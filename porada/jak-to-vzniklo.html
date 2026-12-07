@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jak vznikla hra Kolik stojí tahle porada?</title>
+  <meta name="description" content="Od nápadu po zveřejnění za necelou hodinu a půl. Nejsem programátorka, kód napsala AI podle mých pokynů.">
+  <link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
+  <meta name="theme-color" content="#ead1dc">
+  <style>
+    :root {
+      --bg: #ead1dc; --ink: #0b0b0b; --muted: #5b5469; --line: #cdb3bf;
+      --dark: #2c2a3c; --accent: #f93532;
+      --sans: "Nunito", system-ui, sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--sans); }
+    main { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+    a { color: inherit; }
+    .back { font-weight: 700; text-decoration: none; }
+    .back:hover { text-decoration: underline; }
+    h1 { font-weight: 900; font-size: clamp(38px, 9vw, 60px); line-height: 1; letter-spacing: -0.02em; margin: 28px 0 16px; }
+    h2 { font-weight: 900; font-size: 26px; margin: 48px 0 12px; }
+    .lead { font-size: 21px; margin: 0 0 28px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+    .stats div { min-width: 120px; }
+    .stats dt { font-size: 14px; color: var(--muted); }
+    .stats dd { margin: 0; font-weight: 900; font-size: 28px; line-height: 1.1; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+    .timeline time { font: 700 15px/1.9 var(--mono); color: var(--muted); }
+    .timeline b { display: block; }
+    blockquote { margin: 6px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); font-style: italic; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .split > div { background: rgba(255,255,255,.5); padding: 16px 18px; }
+    .split h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
+    .split ul { margin: 0; padding-left: 18px; }
+    ul.plain { padding-left: 20px; }
+    ul.plain li { margin-bottom: 8px; }
+    .cta { margin-top: 48px; background: var(--dark); color: #fbeef4; padding: 24px; }
+    .cta p { margin: 0 0 14px; font-size: 21px; font-weight: 800; }
+    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; font-weight: 800; text-decoration: none; margin: 0 8px 8px 0; }
+    .cta a.ghost { display: inline-block; color: #fbeef4; padding: 10px 4px; font-weight: 700; }
+    footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+    @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="./">← Zpět na hru</a>
+
+    <h1>Jak to vzniklo</h1>
+    <p class="lead">Nejsem programátorka. Hru jsem vymyslela, zadala a vedla, kód podle mých pokynů napsala AI. Takhle to probíhalo.</p>
+
+    <dl class="stats">
+      <div><dt>Od nápadu po zveřejnění</dt><dd>necelá 1,5 h</dd></div>
+      <div><dt>Kol připomínek</dt><dd>7</dd></div>
+      <div><dt>Řádků kódu</dt><dd>~1 000</dd></div>
+      <div><dt>Ručně napsaných</dt><dd>0</dd></div>
+    </dl>
+
+    <h2>Průběh</h2>
+    <ol class="timeline">
+      <li><time>~12:00</time><div>
+        <b>Zadání</b>
+        Chtěla jsem malou hru na LinkedIn, která ukáže, co umím. AI navrhla sedm nápadů, vybrala jsem poradu.
+      </div></li>
+      <li><time>12:37</time><div>
+        <b>První verze</b>
+        Počítadlo peněz, padající mince a účtenka na konci. Fungovalo to. Ale vypadalo to jako tisíc jiných aplikací od AI.
+      </div></li>
+      <li><time>12:51</time><div>
+        <b>Moje značka a víc lidí</b>
+        <blockquote>Písmo a barvy jsou AI slop.</blockquote>
+        Hra dostala barvy a písmo mé značky. Přibyly role s vlastní sazbou, protože na poradě nesedí jen stejní lidé.
+      </div></li>
+      <li><time>12:51</time><div>
+        <b>Nehodnotíme</b>
+        Razítko „Mohl to být e-mail“ bylo vtipné, ale arogantní. Nahradilo ho obyčejné ZAPLACENO a hlášky během porady jen konstatují.
+      </div></li>
+      <li><time>13:02</time><div>
+        <b>Ukázka, nebo ostrá porada?</b>
+        Na první pohled nebylo jasné, kdy se měří skutečný čas. Teď jsou to dvě tlačítka a ukázka spočítá hodinovou poradu za 10 vteřin.
+      </div></li>
+      <li><time>13:09</time><div>
+        <b>Bankovky</b>
+        <blockquote>Mohly by lítat bankovky i s mincemi?</blockquote>
+        Mohly.
+      </div></li>
+      <li><time>13:29</time><div>
+        <b>Zveřejnění</b>
+        Poslední úpravy: kontakt, vykání, odkaz na můj web. Pak šla hra ven.
+      </div></li>
+    </ol>
+
+    <h2>Kdo co dělal</h2>
+    <div class="split">
+      <div>
+        <h3>Já</h3>
+        <ul>
+          <li>nápad a výběr</li>
+          <li>vkus: co je hezké a co ne</li>
+          <li>tón: nikoho neshazovat</li>
+          <li>rozhodnutí a kontrola</li>
+        </ul>
+      </div>
+      <div>
+        <h3>AI</h3>
+        <ul>
+          <li>návrhy nápadů</li>
+          <li>celý kód</li>
+          <li>zkoušení v prohlížeči</li>
+          <li>zveřejnění na internetu</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Co se pokazilo</h2>
+    <ul class="plain">
+      <li>AI se nedostala do mé značky v Canvě, zastavila ji ochrana proti robotům. Barvy jsem jí poslala obrázkem.</li>
+      <li>Při zkoušení visely mince ve vzduchu. Testovací prohlížeč běžel jen na 3 snímky za vteřinu. Výsledek: mince teď padají správně i na pomalém telefonu.</li>
+      <li>Razítko na účtence zakrývalo částku. Posunulo se o kousek níž.</li>
+    </ul>
+
+    <h2>Čím to je postavené</h2>
+    <ul class="plain">
+      <li>Claude Code od Anthropicu: s ním jsem si o všem povídala a on psal kód.</li>
+      <li>Čisté HTML, CSS a JavaScript. Žádný server, nic se nikam neodesílá.</li>
+      <li>Hosting zdarma na GitHub Pages.</li>
+    </ul>
+
+    <div class="cta">
+      <p>Chcete něco podobného pro sebe nebo svůj tým? Interní nástroj, automatizaci, malou aplikaci?</p>
+      <a class="btn mail" href="#">Napište mi</a>
+      <a class="ghost" href="./">Zkusit hru</a>
+    </div>
+
+    <footer><a href="https://www.petrahermanova.cz">Petra Heřmanová</a> · 7. 12. 2026</footer>
+  </main>
+  <script>
+    // adresa se skládá až v prohlížeči, aby ji nesbíraly spamovací roboty
+    const MAIL = ['petra.hermanova.handlova', 'gmail.com'];
+    document.querySelectorAll('a.mail').forEach((a) => {
+      a.href = `mailto:${MAIL.join('@')}?subject=${encodeURIComponent('Kolik stojí porada – ozývám se')}`;
+    });
+  </script>
+</body>
+</html>

@@ -42,6 +42,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Jméno „Petra Heřmanová“ v patičce odkazuje na osobní web https://www.petrahermanova.cz (Petra 7. 12. 2026; zatím jen doména, web se chystá v repu `web-hermanka`), ne na LinkedIn.
   - Kontakt (Petra 7. 12. 2026): pod nastavením a na obrazovce s účtenkou „Chcete taky takovou aplikaci nebo nástroj? Napište mi.“ Odkaz otevře e-mail na petra.hermanova.handlova@gmail.com (stejná adresa jako na osobním webu). Adresa se skládá až v prohlížeči, aby ji nesbíraly spamovací roboty.
   - Role s počtem 0 se nezašedí (vypadalo to, že nejdou použít).
+  - Stránka „Jak to vzniklo“ (`porada/jak-to-vzniklo.html`): Petřiným hlasem v 1. osobě, čísla, časová osa podle uložených verzí, její citace, kdo co dělal (ona: nápad, vkus, tón, rozhodnutí; AI: kód), co se pokazilo, výzva „Napište mi“. Odkaz na ni je v patičce hry.
   - Sazba u každé role je viditelné políčko k přepsání (Petra: lidé budou chtít sazby měnit).
 - **2026-12-07 – Zaměření:** obecné, lehce mimo Lobbio. Hlavně wow efekt. Nápad „Kolik stojí tahle porada“ Petra hodnotí jako dobrý, chce ale vidět i další (viz `docs/napady.md`).
 
