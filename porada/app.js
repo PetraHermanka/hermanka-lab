@@ -63,7 +63,7 @@ function renderRoles() {
 }
 function renderSummary() {
   const n = people();
-  $('#summary').textContent = n ? `${lidi(n)} · ${kc(perHour())} za hodinu` : 'Přidej aspoň jednoho člověka.';
+  $('#summary').textContent = n ? `${lidi(n)} · ${kc(perHour())} za hodinu` : 'Přidejte aspoň jednoho člověka.';
   $('#start').disabled = $('#demo').disabled = n === 0;
 }
 rolesEl.addEventListener('click', (e) => {
@@ -164,7 +164,7 @@ $('#sheet-roles').addEventListener('click', (e) => {
   const r = roles[Number(b.dataset.role)];
   if (sheetMode === 'join') {
     r.count++; r.max = Math.max(r.max, r.count); state.joined++;
-    toast(`Vítej na poradě. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
+    toast(`Vítejte na poradě. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
   } else {
     r.count--; state.left++;
     toast(`Někdo musel jít. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
@@ -568,7 +568,7 @@ function shareText() {
     : `Tahle porada trvala ${duration(state.elapsed)} a stála ${kc(state.cost)}.`;
   if (cmp.length) t += ` To je jako ${cmp[0]}.`;
   const url = shareUrl();
-  if (url) t += `\n\nSpočítej si tu svoji: ${url}`;
+  if (url) t += `\n\nSpočítejte si tu svoji: ${url}`;
   return t.replace(/ /g, ' ');
 }
 
@@ -672,7 +672,7 @@ function receiptImage() {
   g.fillStyle = C.bg; g.fillRect(0, IH - 84, IW, 84);
   g.fillStyle = C.foot; g.font = `600 26px ${cssVar('--sans')}`; g.textAlign = 'center';
   const host = location.protocol.startsWith('http') ? location.host + location.pathname.replace(/index\.html$/, '') : '';
-  g.fillText(host ? `Spočítej si svoji: ${host}` : 'Kolik stojí tahle porada?', IW / 2, IH - 40);
+  g.fillText(host ? `Spočítejte si svoji: ${host}` : 'Kolik stojí tahle porada?', IW / 2, IH - 40);
   return new Promise((res) => c.toBlob(res, 'image/png'));
 }
 
