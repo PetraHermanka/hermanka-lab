@@ -4,6 +4,11 @@ Malé hry a aplikace ke sdílení na LinkedInu. Jsou to reference: kdo uvidí od
 
 Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Obsah je obecný, mimo Lobbio.
 
+## Adresy
+
+- Repo: https://github.com/PetraHermanka/hermanka-lab
+- Hry: https://petrahermanka.github.io/hermanka-lab/ (Kolik stojí porada: `/porada/`)
+
 ## Zásady
 
 - **Do 30 vteřin efekt.** Žádná registrace, žádný návod. Otevřu, kliknu, něco se stane.
@@ -42,7 +47,9 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 ## Kde jsme skončili
 
 - 2. verze `porada/` hotová a vyzkoušená v prohlížeči (počítač i mobil). Čeká na Petřiny připomínky.
-- Repo je jen lokálně. Na GitHubu zatím není, čeká na Petřin souhlas a rozhodnutí veřejné (GitHub Pages zdarma) / soukromé (Cloudflare Pages).
+- Repo je veřejné na GitHubu: https://github.com/PetraHermanka/hermanka-lab (zveřejněno 7. 12. 2026 s Petřiným souhlasem, včetně tohoto CLAUDE.md).
+- Hra běží na GitHub Pages: https://petrahermanka.github.io/hermanka-lab/porada/ (zveřejní se každý push do `main`, za 1–2 minuty).
+- Odkaz na hru zatím chybí na osobním webu (`web-hermanka`).
 - Chybí stránka „Jak to vzniklo“: Petra doplní, kolik času to zabralo a co chce o postupu říct.
 - Lokální náhled: `python -m http.server 8765` ve složce repa, pak http://127.0.0.1:8765/porada/
 
