@@ -62,7 +62,7 @@ h1 {
 
 .roles { display: grid; gap: 6px; }
 .role {
-  display: grid; grid-template-columns: 1fr auto; grid-template-rows: auto auto;
+  display: grid; grid-template-columns: 1fr auto auto; grid-template-rows: auto auto;
   column-gap: 12px; align-items: center;
   padding: 8px 0 10px; border-bottom: 1px solid var(--line);
 }
@@ -84,6 +84,11 @@ h1 {
 .stepper button { width: 42px; height: 42px; border: 0; background: none; font-size: 22px; }
 .stepper button:active { background: var(--ink); color: var(--bg); }
 .stepper output { min-width: 34px; text-align: center; font: 800 21px var(--sans); }
+.role-del {
+  grid-column: 3; grid-row: 1 / 3; width: 34px; height: 42px; margin-right: -8px;
+  border: 0; background: none; color: var(--muted); font-size: 24px; line-height: 1;
+}
+.role-del:hover { color: var(--accent); }
 
 .add { margin-top: 10px; border: 0; background: none; padding: 4px 0; font-weight: 600; text-decoration: underline; }
 .hint { font-size: 14px; color: var(--muted); margin: 8px 0 0; }
@@ -130,7 +135,20 @@ h1 {
 .sheet p { margin: 0 0 8px; font-weight: 700; text-align: center; }
 #sheet-roles { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
 #sheet-roles button { border: 1px solid var(--ink); background: none; padding: 8px 12px; font-size: 15px; }
-#sheet-roles button span { color: var(--muted); font-family: var(--mono); margin-left: 4px; }
+#sheet-roles button span { color: var(--muted); font-size: 13px; margin-left: 4px; }
+#sheet-roles button.new { border-style: dashed; font-weight: 700; }
+.sheet p small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
+.new-role { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.new-role[hidden] { display: none; }
+.new-role input {
+  border: 1.5px solid var(--line); background: rgba(255,255,255,.08); color: var(--ink);
+  font: 600 15px var(--sans); padding: 7px 8px; border-radius: 6px; min-width: 0;
+}
+.new-role input[name="name"] { flex: 1 1 170px; }
+.new-role input[name="rate"] { width: 7ch; text-align: right; }
+.new-role input:focus { outline: none; border-color: var(--accent); }
+.new-role label { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.new-role button { border: 2px solid var(--ink); background: var(--ink); color: var(--bg); padding: 7px 12px; font-size: 15px; font-weight: 700; }
 .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
 .controls button, .actions button {
   border: 2px solid var(--ink); background: var(--bg); padding: 10px 14px; font-size: 15px; font-weight: 600;

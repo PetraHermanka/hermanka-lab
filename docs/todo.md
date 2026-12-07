@@ -26,7 +26,7 @@
 
 ## Potom
 
-- **Připomínka testera (7. 12. 2026):** u „Někdo přišel / odešel“ mate číslo u role (např. „Senioři 3“). Nebylo jasné, jestli kliknutím odejdou všichni 3, nebo jen jeden. Po kliknutí se to vyjasní, je to detail. Nápad na úpravu: popisek „Kdo odešel? (ubere 1 člověka)“ a číslo zobrazit jako „teď 3“.
+- ~~**Připomínky testerů (7. 12. 2026)**~~ hotové lokálně, čeká na push: u „Někdo přišel / odešel“ popisek „Přidá se / Ubere se 1 člověk“ a číslo jako „teď 3“; během porady „+ Někdo jiný“ přidá člověka z nové role s vlastní sazbou (Ruth); role jde v nastavení odebrat křížkem (Dandy); po ukázce už jen „Teď to zkuste na skutečné poradě“, bez duplicitní „Nová porada“ (Dandy).
 - Projít hru na skutečném mobilu (plynulost mincí a bankovek se v omezeném prohlížeči nedala ověřit).
 - ~~Stránka „Jak to vzniklo“~~ (`porada/jak-to-vzniklo.html`): schválená a zveřejněná 7. 12. 2026. Časy jsou z uložených verzí v gitu, „~12:00“ u zadání je odhad.
 - Odkaz na hru z osobního webu (repo `web-hermanka`).

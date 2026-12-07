@@ -49,6 +49,11 @@
       <div id="sheet" class="sheet" hidden>
         <p id="sheet-title"></p>
         <div id="sheet-roles"></div>
+        <form id="new-role-form" class="new-role" hidden>
+          <input name="name" maxlength="24" placeholder="Kdo? Např. Externista" aria-label="Název role">
+          <label>sazba <input name="rate" type="number" inputmode="numeric" min="0" max="20000" step="50" aria-label="Hodinová sazba"> Kč/h</label>
+          <button type="submit">Přidat na poradu</button>
+        </form>
       </div>
       <div class="controls">
         <button type="button" id="leave">− Někdo odešel</button>

@@ -29,6 +29,8 @@ function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<
 /* ---------- Stav ---------- */
 const DEMO_SPEED = 360;         // ukázka: hodinová porada za 10 vteřin
 const DEMO_LENGTH = 3600;       // ukázka skončí po hodině porady
+const SETUP_ROLES = 8;          // kolik rolí jde přidat v nastavení
+const MAX_ROLES = 12;           // … a kolik jich může být, když někdo přijde během porady
 
 const roles = [
   { name: 'Brigádníci', rate: 250, count: 0 },
@@ -58,7 +60,9 @@ function renderRoles() {
         <button type="button" data-d="1" aria-label="Přidat">+</button>
       </div>
       <label class="role-rate">sazba <input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Hodinová sazba: ${esc(r.name)}"> Kč/h na osobu</label>
+      ${roles.length > 1 ? `<button type="button" class="role-del" aria-label="Odebrat roli ${esc(r.name)}" title="Odebrat roli">×</button>` : ''}
     </div>`).join('');
+  $('#add-role').hidden = roles.length >= SETUP_ROLES;
   renderSummary();
 }
 function renderSummary() {
@@ -67,6 +71,12 @@ function renderSummary() {
   $('#start').disabled = $('#demo').disabled = n === 0;
 }
 rolesEl.addEventListener('click', (e) => {
+  const del = e.target.closest('.role-del');
+  if (del) {
+    if (roles.length > 1) roles.splice(Number(del.closest('.role').dataset.i), 1);
+    renderRoles();
+    return;
+  }
   const b = e.target.closest('[data-d]');
   if (!b) return;
   const i = Number(b.closest('.role').dataset.i);
@@ -85,7 +95,7 @@ rolesEl.addEventListener('input', (e) => {
   renderSummary();
 });
 $('#add-role').addEventListener('click', () => {
-  if (roles.length >= 8) return;
+  if (roles.length >= SETUP_ROLES) return;
   roles.push({ name: 'Nová role', rate: 600, count: 1 });
   renderRoles();
   const inputs = rolesEl.querySelectorAll('.role-name');
@@ -143,9 +153,13 @@ function openSheet(mode) {
   sheetMode = mode;
   const list = roles.map((r, i) => [r, i]).filter(([r]) => mode === 'join' || r.count > 0);
   if (mode === 'leave' && people() <= 1) { toast('Někdo tu zůstat musí.'); closeSheet(); return; }
-  $('#sheet-title').textContent = mode === 'join' ? 'Kdo přišel?' : 'Kdo odešel?';
+  $('#sheet-title').innerHTML = mode === 'join'
+    ? 'Kdo přišel? <small>Přidá se 1 člověk.</small>'
+    : 'Kdo odešel? <small>Ubere se 1 člověk.</small>';
   $('#sheet-roles').innerHTML = list.map(([r, i]) =>
-    `<button type="button" data-role="${i}">${esc(r.name)} <span>${r.count}</span></button>`).join('');
+    `<button type="button" data-role="${i}">${esc(r.name)} <span>teď ${r.count}</span></button>`).join('')
+    + (mode === 'join' && roles.length < MAX_ROLES ? '<button type="button" id="new-role" class="new">+ Někdo jiný</button>' : '');
+  $('#new-role-form').hidden = true;
   $('#sheet').hidden = false;
   $('#join').classList.toggle('is-on', mode === 'join');
   $('#leave').classList.toggle('is-on', mode === 'leave');
@@ -153,22 +167,47 @@ function openSheet(mode) {
 function closeSheet() {
   sheetMode = null;
   $('#sheet').hidden = true;
+  $('#new-role-form').hidden = true;
+  document.activeElement?.blur?.(); // na mobilu schovat klávesnici
   $('#join').classList.remove('is-on');
   $('#leave').classList.remove('is-on');
 }
 $('#join').addEventListener('click', () => openSheet('join'));
 $('#leave').addEventListener('click', () => openSheet('leave'));
+const welcome = () => toast(`Vítejte na poradě. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
 $('#sheet-roles').addEventListener('click', (e) => {
+  if (e.target.closest('#new-role')) { // přišel někdo z role, která na poradě zatím není
+    const f = $('#new-role-form');
+    f.hidden = false;
+    f.elements.name.value = '';
+    f.elements.rate.value = 600;
+    f.elements.name.focus();
+    return;
+  }
   const b = e.target.closest('[data-role]');
   if (!b) return;
   const r = roles[Number(b.dataset.role)];
   if (sheetMode === 'join') {
     r.count++; r.max = Math.max(r.max, r.count); state.joined++;
-    toast(`Vítejte na poradě. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
+    welcome();
   } else {
     r.count--; state.left++;
     toast(`Někdo musel jít. Teď ${plural(people(), ['je tu', 'jsou tu', 'je tu'])} ${lidi(people())}.`);
   }
+  closeSheet();
+});
+$('#new-role-form').addEventListener('submit', (e) => {
+  e.preventDefault();
+  if (!state.running || roles.length >= MAX_ROLES) return;
+  const f = e.target;
+  const v = Number(f.elements.rate.value);
+  roles.push({
+    name: f.elements.name.value.trim() || 'Host',
+    rate: Number.isFinite(v) && v >= 0 ? Math.min(20000, v) : 0,
+    count: 1, start: 0, max: 1, cost: 0,
+  });
+  state.joined++;
+  welcome();
   closeSheet();
 });
 
@@ -545,7 +584,9 @@ function endMeeting() {
   renderReceipt();
   const r = $('#receipt');
   r.style.animation = 'none'; void r.offsetWidth; r.style.animation = '';
+  // po ukázce jedno tlačítko „zkuste to naostro“, po skutečné poradě „Nová porada“ (obě vedou do nastavení)
   $('#try-real').hidden = !state.demo;
+  $('#again').hidden = state.demo;
   show('end');
 }
 
