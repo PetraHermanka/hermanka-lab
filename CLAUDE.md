@@ -33,6 +33,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Vzhled podle Petřiny značky: barvy #0b0b0b, #2c2a3c, #f93532, #ead1dc (držet volně, smí se přidat další, jen ne „Claudovská“ béžová s červenou). Písmo Nunito (držet), účtenka má pokladní strojopisné písmo. Nastavení je světle růžové, porada a účtenka tmavě fialové, aby bylo vidět, že to běží.
   - Nunito je přímo v repu ve složce `fonts/` (stažené s Petřiným souhlasem 7. 12. 2026, licence SIL OFL v `fonts/OFL.txt`). Žádné požadavky na cizí servery. Další hračky ho načtou přes `../fonts/fonts.css`.
   - Kromě mincí padají i bankovky (stylizované, bez skutečných motivů): jedna pokaždé, když porada „spálí“ další stovku/dvoustovku… podle velikosti porady (zhruba 30 za hodinu). Plachtí jako list a lehnou si na hromadu mincí.
+  - Jméno „Petra Heřmanová“ v patičce odkazuje na osobní web https://www.petrahermanova.cz (Petra 7. 12. 2026; zatím jen doména, web se chystá v repu `web-hermanka`), ne na LinkedIn.
   - Kontakt (Petra 7. 12. 2026): pod nastavením a na obrazovce s účtenkou „Chcete taky takovou aplikaci nebo nástroj? Napište mi.“ Odkaz otevře e-mail na petra.hermanova.handlova@gmail.com (stejná adresa jako na osobním webu). Adresa se skládá až v prohlížeči, aby ji nesbíraly spamovací roboty.
   - Role s počtem 0 se nezašedí (vypadalo to, že nejdou použít).
   - Sazba u každé role je viditelné políčko k přepsání (Petra: lidé budou chtít sazby měnit).
