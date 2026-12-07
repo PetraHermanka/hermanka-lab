@@ -5,7 +5,7 @@
    ========================================================== */
 :root {
   --bg: #ead1dc;        /* pozadí: světle růžová */
-  --ink: #0b0b0b;       /* hlavní text */
+  --ink: #2c2a3c;       /* hlavní text: tmavá fialová ze značky, jemnější než černá */
   --muted: #5b5469;     /* vedlejší text */
   --line: #cdb3bf;      /* linky */
   --accent: #f93532;    /* výrazná barva: hlavní tlačítko, razítko */
@@ -52,7 +52,7 @@ button:disabled { opacity: .4; cursor: not-allowed; }
 /* --- Nastavení --- */
 #setup { align-items: stretch; justify-content: flex-start; max-width: 480px; margin: 0 auto; padding-top: 6vh; }
 h1 {
-  font: 900 clamp(42px, 11vw, 66px)/0.98 var(--head);
+  font: 800 clamp(42px, 11vw, 66px)/0.98 var(--head);
   letter-spacing: -0.02em;
   margin: 0 0 12px;
 }
