@@ -204,6 +204,37 @@ body:not(.on-end) .credit { display: none; }
 .credit-inline { font-size: 13px; color: var(--muted); margin: 22px 0 0; }
 .credit-inline a { color: inherit; }
 
+/* --- Široká obrazovka (počítač): nadpis vlevo, nastavení vpravo, ať se nemusí posouvat --- */
+@media (min-width: 900px) {
+  #setup {
+    max-width: 1080px; padding: 40px 48px 32px;
+    display: none; grid-template-columns: 1fr 1.1fr; column-gap: 72px; align-items: center; align-content: center;
+  }
+  #setup.is-active { display: grid; }
+  .setup-intro h1 { font-size: clamp(64px, 7vw, 96px); }
+  .setup-intro .lead { font-size: 21px; max-width: 26ch; }
+  .start-choice { grid-template-columns: 1fr 1fr; }
+  .big { font-size: 19px; padding: 14px 16px; }
+  .big.secondary { font-size: 19px; }
+  .roles { gap: 0; }
+  .role { padding: 6px 0 8px; }
+
+  /* účtenka vlevo, tlačítka vpravo */
+  #end { justify-content: center; }
+  .receipt-wrap { max-width: 760px; display: grid; grid-template-columns: 380px 1fr; column-gap: 40px; align-items: center; }
+  .actions { margin-top: 0; }
+}
+/* nízký notebook: ještě trochu stáhnout mezery */
+@media (min-width: 900px) and (max-height: 760px) {
+  #setup { padding-top: 16px; padding-bottom: 12px; }
+  .role { padding: 3px 0 5px; }
+  .role-rate { margin-top: 1px; }
+  .stepper button { height: 36px; }
+  .add { margin-top: 4px; }
+  .summary { margin: 4px 0 10px; }
+  .credit-inline { margin-top: 12px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .receipt, .stamp, .mode .dot { animation: none; }
   .toast { transition: none; }
