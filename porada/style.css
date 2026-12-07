@@ -66,7 +66,6 @@ h1 {
   column-gap: 12px; align-items: center;
   padding: 8px 0 10px; border-bottom: 1px solid var(--line);
 }
-.role.is-zero .role-name, .role.is-zero .role-rate { opacity: .5; }
 .role-name {
   grid-column: 1; grid-row: 1;
   border: 0; background: none; font: 700 18px var(--sans); color: var(--ink); padding: 2px 0; min-width: 0;
@@ -174,7 +173,7 @@ h1 {
 }
 @keyframes thump { from { transform: translate(0, -50%) rotate(-10deg) scale(2.4); opacity: 0; } }
 .actions { display: grid; gap: 8px; margin-top: 18px; }
-.actions button.link { border: 0; background: none; text-decoration: underline; font-weight: 400; }
+.actions button.link { justify-self: center; border: 0; background: var(--bg); color: var(--ink); padding: 8px 18px; border-radius: 999px; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
 
 .credit {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 2;

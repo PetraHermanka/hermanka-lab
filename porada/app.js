@@ -119,7 +119,8 @@ function startMeeting(demo) {
     running: true, paused: false, elapsed: 0, cost: 0, pending: 0,
     joined: 0, left: 0, startedAt: new Date(), toastIdx: 0, hourShown: false,
   });
-  coins.length = 0;
+  coins.length = 0; notes.length = 0;
+  noteStep = pickNote(); nextNoteAt = noteStep;
   const mode = $('#mode');
   mode.className = 'mode' + (demo ? ' is-demo' : '');
   mode.innerHTML = demo
@@ -227,6 +228,7 @@ function resize() {
   // hromada mincí smí zabrat zhruba spodní třetinu obrazovky
   maxCoins = Math.min(700, Math.floor((W * H * 0.34 * 0.82) / (Math.PI * R0 * R0)));
   for (const d of DENOMS) sprites[d] = makeSprite(d, radius(d));
+  for (const d of NOTES) noteSprites[d] = makeNote(d);
   const k = R0 / oldR0;
   for (const c of coins) { c.r *= k; c.x = Math.min(W - c.r, c.x); c.px = c.x; }
 }
@@ -280,7 +282,7 @@ function pickDenom() {
 const GRAV = 2200, STEP = 1 / 120;
 let acc = 0;
 function physics(dt) {
-  acc = Math.min(acc + dt, STEP * 4);
+  acc = Math.min(acc + dt, STEP * 12); // i na pomalém telefonu padají mince plnou rychlostí
   while (acc >= STEP) { substep(); acc -= STEP; }
 }
 function substep() {
@@ -326,6 +328,82 @@ function substep() {
   }
 }
 
+/* ---------- Bankovky: padají jako list, při každé další „stovce“ (podle velikosti porady) ---------- */
+const NOTES = [100, 200, 500, 1000, 2000, 5000];
+const NOTE_COLOR = { // stylizované barvy, žádné skutečné motivy bankovek
+  100: '#3f9a96', 200: '#e08a2e', 500: '#c0533f', 1000: '#7d5bb0', 2000: '#a99a3a', 5000: '#5f7d8f',
+};
+const notes = [];
+const noteSprites = {};
+let noteStep = 100, nextNoteAt = 100;
+
+function noteSize() { return { w: R0 * 5.4, h: R0 * 2.6 }; }
+function makeNote(d) {
+  const { w, h } = noteSize();
+  const off = document.createElement('canvas');
+  off.width = Math.ceil(w * DPR); off.height = Math.ceil(h * DPR);
+  const g = off.getContext('2d');
+  g.scale(DPR, DPR);
+  const col = NOTE_COLOR[d];
+  g.fillStyle = col; g.fillRect(0, 0, w, h);
+  g.fillStyle = 'rgba(255,255,255,.72)'; g.fillRect(h * 0.08, h * 0.08, w - h * 0.16, h - h * 0.16);
+  g.strokeStyle = col; g.globalAlpha = 0.35; g.lineWidth = 1;
+  for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(w * 0.3, h / 2, h * 0.12 + i * h * 0.05, h * 0.3, 0, 0, Math.PI * 2); g.stroke(); }
+  g.globalAlpha = 1;
+  g.fillStyle = col;
+  g.font = `900 ${Math.round(h * 0.42)}px Nunito, system-ui, sans-serif`;
+  g.textAlign = 'right'; g.textBaseline = 'alphabetic';
+  g.fillText(String(d), w - h * 0.2, h * 0.58);
+  g.font = `800 ${Math.round(h * 0.2)}px Nunito, system-ui, sans-serif`;
+  g.fillText('KČ', w - h * 0.2, h * 0.82);
+  return off;
+}
+function pickNote() {
+  // velikost bankovky podle porady: zhruba 30 bankovek za hodinu
+  const target = perHour() / 30;
+  return NOTES.find((n) => n >= target) || NOTES[NOTES.length - 1];
+}
+function spawnNote(d) {
+  const { w } = noteSize();
+  notes.push({
+    d, x: w / 2 + Math.random() * (W - w), y: -60, phase: Math.random() * 6.28,
+    speed: 170 + Math.random() * 90, tilt: (Math.random() - 0.5) * 0.6, settled: false, a: 0,
+  });
+  if (notes.length > 40) notes.shift();
+}
+function surfaceAt(x, halfW) {
+  let top = H;
+  // jen mince, které už leží (ne ty, co zrovna padají)
+  for (const c of coins) if (Math.abs(c.y - c.py) < 0.6 && Math.abs(c.x - x) < halfW + c.r && c.y - c.r < top && c.y > H * 0.3) top = c.y - c.r;
+  return top;
+}
+function updateNotes(dt) {
+  const { w, h } = noteSize();
+  for (const n of notes) {
+    const floor = surfaceAt(n.x, w * 0.35) - h * 0.25;
+    if (!n.settled) {
+      n.phase += dt * 2.2;
+      n.x += Math.sin(n.phase) * 70 * dt;
+      n.y += n.speed * dt;
+      n.a = n.tilt + Math.sin(n.phase) * 0.45;
+      n.x = Math.max(w / 2, Math.min(W - w / 2, n.x));
+      if (n.y >= floor) { n.settled = true; n.y = floor; n.a = n.tilt; }
+    } else {
+      n.y = Math.min(n.y + 120 * dt, floor); // leží na hromadě a stoupá s ní
+    }
+  }
+}
+function drawNotes() {
+  const { w, h } = noteSize();
+  for (const n of notes) {
+    ctx.save();
+    ctx.translate(n.x, n.y); ctx.rotate(n.a);
+    ctx.shadowColor = 'rgba(0,0,0,.3)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 2;
+    ctx.drawImage(noteSprites[n.d], -w / 2, -h / 2, w, h);
+    ctx.restore();
+  }
+}
+
 function draw() {
   ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
   ctx.clearRect(0, 0, W, H);
@@ -336,6 +414,7 @@ function draw() {
     ctx.drawImage(s.img, -s.half, -s.half, s.half * 2, s.half * 2);
     ctx.restore();
   }
+  drawNotes();
 }
 
 /* ---------- Hlavní smyčka ---------- */
@@ -356,6 +435,12 @@ function frame(now) {
     state.pending = Math.min(state.pending, dMax * 30);
     let n = 0;
     while (state.pending >= d && n < 4) { spawn(d); state.pending -= d; n++; }
+    if (state.cost >= nextNoteAt) {
+      noteStep = pickNote();
+      const k = NOTES.indexOf(noteStep); // pro pestrost občas i menší bankovka
+      spawnNote(k > 0 && Math.random() < 0.4 ? NOTES[k - 1] : noteStep);
+      nextNoteAt = (Math.floor(state.cost / noteStep) + 1) * noteStep;
+    }
 
     amountEl.textContent = money2.format(state.cost) + ' Kč';
     metaEl.textContent = `${clock(state.elapsed)} · ${lidi(people())} · ${kc(perHour() / 60)}/min`;
@@ -368,6 +453,7 @@ function frame(now) {
   }
 
   physics(Math.min(dt, 0.1));
+  updateNotes(Math.min(dt, 0.1));
   draw();
   requestAnimationFrame(frame);
 }
@@ -465,7 +551,7 @@ function endMeeting() {
 
 function backToSetup() {
   for (const r of roles) r.count = r.start ?? r.count; // vrátit složení ze začátku porady
-  coins.length = 0;
+  coins.length = 0; notes.length = 0;
   renderRoles();
   show('setup');
 }

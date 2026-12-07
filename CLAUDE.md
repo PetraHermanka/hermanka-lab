@@ -31,6 +31,8 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Jasně oddělit ostrou poradu a ukázku: dvě tlačítka s vysvětlením, během porady nápis „Měří se skutečný čas“ / „UKÁZKA · hodinová porada za 10 vteřin“. Ukázka jen rychle spočítá hodinovou poradu (Petra: ani minuta, kratší) a sama skončí účtenkou; hlášky během ní se nezobrazují, problikly by.
   - Vzhled podle Petřiny značky: barvy #0b0b0b, #2c2a3c, #f93532, #ead1dc (držet volně, smí se přidat další, jen ne „Claudovská“ béžová s červenou). Písmo Nunito (držet), účtenka má pokladní strojopisné písmo. Nastavení je světle růžové, porada a účtenka tmavě fialové, aby bylo vidět, že to běží.
   - Nunito je přímo v repu ve složce `fonts/` (stažené s Petřiným souhlasem 7. 12. 2026, licence SIL OFL v `fonts/OFL.txt`). Žádné požadavky na cizí servery. Další hračky ho načtou přes `../fonts/fonts.css`.
+  - Kromě mincí padají i bankovky (stylizované, bez skutečných motivů): jedna pokaždé, když porada „spálí“ další stovku/dvoustovku… podle velikosti porady (zhruba 30 za hodinu). Plachtí jako list a lehnou si na hromadu mincí.
+  - Role s počtem 0 se nezašedí (vypadalo to, že nejdou použít).
   - Sazba u každé role je viditelné políčko k přepsání (Petra: lidé budou chtít sazby měnit).
 - **2026-12-07 – Zaměření:** obecné, lehce mimo Lobbio. Hlavně wow efekt. Nápad „Kolik stojí tahle porada“ Petra hodnotí jako dobrý, chce ale vidět i další (viz `docs/napady.md`).
 
