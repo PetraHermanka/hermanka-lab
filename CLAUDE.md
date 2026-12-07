@@ -25,7 +25,8 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 - `README.md` – rozcestník: seznam hraček s odkazy.
 - `<nazev-hracky>/` – jedna složka na hračku (`index.html` + případně další soubory a `jak-to-vzniklo.html`).
 - `fonts/` – písmo Nunito společné pro všechny hračky.
-- `docs/napady.md` – zásobník nápadů a rozhodnutí.
+- `docs/napady.md` – zásobník nápadů.
+- `docs/todo.md` – kde jsme skončili a další kroky.
 
 ## Rozhodnutí
 
@@ -46,17 +47,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 
 ## Kde jsme skončili
 
-- 2. verze `porada/` hotová a vyzkoušená v prohlížeči (počítač i mobil). Čeká na Petřiny připomínky.
-- Repo je veřejné na GitHubu: https://github.com/PetraHermanka/hermanka-lab (zveřejněno 7. 12. 2026 s Petřiným souhlasem, včetně tohoto CLAUDE.md).
-- Hra běží na GitHub Pages: https://petrahermanka.github.io/hermanka-lab/porada/ (zveřejní se každý push do `main`, za 1–2 minuty).
-- Odkaz na hru zatím chybí na osobním webu (`web-hermanka`).
-- **Vlastní adresa `lab.petrahermanova.cz`** (Petra 7. 12. 2026, celé repo, hry pak na `lab.petrahermanova.cz/<hra>/`). Doménu spravuje Active24. 7. 12. 2026 doména v registru .cz ještě neexistovala (nedokončená registrace?). Postup, až bude aktivní:
-  1. Petra v Active24 → DNS záznamy přidá CNAME: název `lab`, hodnota `petrahermanka.github.io.`
-  2. Ověřit, že záznam platí (`https://dns.google/resolve?name=lab.petrahermanova.cz&type=CNAME`).
-  3. Teprve pak přidat do repa soubor `CNAME` s textem `lab.petrahermanova.cz`, nastavit vlastní doménu v GitHub Pages a zapnout „Enforce HTTPS“. Ne dřív: adresa github.io by jinak přesměrovávala na nefunkční doménu a hra by byla nedostupná.
-  4. Upravit adresy v README a v tomto souboru.
-- Chybí stránka „Jak to vzniklo“: Petra doplní, kolik času to zabralo a co chce o postupu říct.
-- Lokální náhled: `python -m http.server 8765` ve složce repa, pak http://127.0.0.1:8765/porada/
+Aktuální stav a další kroky jsou v `docs/todo.md`. Na začátku session ho přečti a navaž na „Další krok“.
 
 ## Git
 
