@@ -71,12 +71,15 @@ h1 {
   grid-column: 1; grid-row: 1;
   border: 0; background: none; font: 700 18px var(--sans); color: var(--ink); padding: 2px 0; min-width: 0;
 }
-.role-name:focus, .role-rate input:focus { outline: none; box-shadow: 0 2px 0 var(--accent); }
-.role-rate { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 14px; }
+.role-name:focus { outline: none; box-shadow: 0 2px 0 var(--accent); }
+.role-rate { grid-column: 1; grid-row: 2; color: var(--muted); font-size: 14px; display: flex; align-items: center; gap: 6px; margin-top: 4px; }
 .role-rate input {
-  width: 4.6ch; border: 0; background: none; font: 600 15px var(--sans); color: var(--muted); padding: 0;
+  width: 6.5ch; border: 1.5px solid var(--line); border-radius: 6px; background: rgba(255,255,255,.55);
+  font: 700 15px var(--sans); color: var(--ink); padding: 3px 6px; text-align: right;
   -moz-appearance: textfield; appearance: textfield;
 }
+.role-rate input:hover { border-color: var(--ink); }
+.role-rate input:focus { outline: none; border-color: var(--accent); box-shadow: none; }
 .role-rate input::-webkit-inner-spin-button, .role-rate input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper { grid-column: 2; grid-row: 1 / 3; display: flex; align-items: center; border: 2px solid var(--ink); }
 .stepper button { width: 42px; height: 42px; border: 0; background: none; font-size: 22px; }

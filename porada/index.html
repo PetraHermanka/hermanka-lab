@@ -7,9 +7,9 @@
   <meta name="description" content="Zapni to na začátku porady a nech běžet. Na konci dostaneš účtenku.">
   <meta property="og:title" content="Kolik stojí tahle porada?">
   <meta property="og:description" content="Zapni to na začátku porady a nech běžet. Na konci dostaneš účtenku.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400..900;1,400..900&display=swap">
+  <link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../fonts/fonts.css">
   <link rel="stylesheet" href="style.css">
   <meta name="theme-color" content="#ead1dc">
 </head>
@@ -25,7 +25,7 @@
       <span class="label">Kdo je na poradě</span>
       <div id="roles" class="roles"></div>
       <button type="button" id="add-role" class="add">+ Přidat další roli</button>
-      <p class="hint">Sazba je to, kolik firmu stojí hodina práce jednoho člověka (mzda i s odvody). Stačí odhad, čísla i názvy si přepiš.</p>
+      <p class="hint">Sazba je to, kolik firmu stojí hodina práce jednoho člověka (mzda i s odvody). Předvyplněná čísla jsou jen odhad: klikni na sazbu nebo název a přepiš si je.</p>
     </div>
 
     <p id="summary" class="summary"></p>

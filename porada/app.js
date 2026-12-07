@@ -57,7 +57,7 @@ function renderRoles() {
         <output>${r.count}</output>
         <button type="button" data-d="1" aria-label="Přidat">+</button>
       </div>
-      <label class="role-rate"><input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Sazba: ${esc(r.name)}"> Kč/h</label>
+      <label class="role-rate">sazba <input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Hodinová sazba: ${esc(r.name)}"> Kč/h na osobu</label>
     </div>`).join('');
   renderSummary();
 }
