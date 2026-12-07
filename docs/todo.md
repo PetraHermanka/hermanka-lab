@@ -2,19 +2,19 @@
 
 ## Kde jsme skončili
 
-**2026-12-07** · session `3db8c092-66fa-4da2-9cca-3689ad8f140d` · větev `main` @ `b7dae82` · prompty 30/30
+**2026-12-07** · session `749fb9cb-6089-490e-942b-52abfa4a2cff` · větev `main` @ `450b507` · prompty 10/10
 
-**Na čem se dělalo:** Založení repa `hermanka-lab` a první hra „Kolik stojí tahle porada?“ jako reference na LinkedIn. Hra i stránka „Jak to vzniklo“ jsou veřejně na https://petrahermanka.github.io/hermanka-lab/porada/ .
+**Na čem se dělalo:** Hra „Kolik stojí tahle porada?“ podle připomínek testerů (Ruth, Dandy) a Petry: nová role během porady, mazání rolí, dvě různá tlačítka po ukázce, rozložení pro počítač bez posouvání, jemnější tmavě fialové písmo. Vše je veřejně na https://petrahermanka.github.io/hermanka-lab/porada/ (ověřeno po každém pushi).
 
-**Rozdělané:** v repu nic, vše commitnuté a nahrané. Mimo repo běží session „Odkaz na hru Kolik stojí porada z webu“ v repu `web-hermanka` (navrhne Petře, kam dát odkaz na hru na osobním webu).
+**Rozdělané:** v repu nic, vše commitnuté a nahrané.
 
-**První krok příště:** zeptat se Petry, jestli už jde v Active24 uložit CNAME záznam `lab` → `petrahermanka.github.io.`; pak postup v „Další krok“ níže.
+**První krok příště:** zeptat se Petry, jestli už jde v Active24 uložit CNAME záznam `lab` → `petrahermanka.github.io.`; pak postup v „Další krok“ níže. Pokud pošle další připomínky testerů, mají přednost.
 
-**Důsledky dnešních rozhodnutí:** návštěvníkům vykáme, nic nehodnotíme, vzhled podle Petřiny značky (barvy volně, Nunito držet), písmo jen z repa (`fonts/`), žádné cizí servery. Platí i pro další hry (`CLAUDE.md` → Zásady a Rozhodnutí). Odkaz „Petra Heřmanová“ v patičce vede na www.petrahermanova.cz, která zatím neběží.
+**Důsledky dnešních rozhodnutí:** text na světlé obrazovce je `#2c2a3c`, ne černý (`CLAUDE.md` → Rozhodnutí, 3. verze); u dalších her držet stejně jemný tón. Po ukázce tlačítko „Spustit na skutečné poradě“ spouští ostrou poradu rovnou, bez nastavení. Na počítači od 900 px jiné rozložení (`porada/style.css`, sekce „Široká obrazovka“): při úpravách nastavení kontrolovat i šířku 1280×800 a nízký notebook ~1366×650, aby se nemuselo posouvat. Dál platí: vykáme, nehodnotíme, písmo jen z `fonts/`, žádné cizí servery.
 
-**Čeká na uživatele:** aktivace domény petrahermanova.cz v Active24 a uložení CNAME záznamu (Petra doménu založila 7. 12. 2026 ve 13:4x, Active24 hlásilo „DnsRecord model s id=petrahermanova.cz nenalezen“). Výsledek session ve `web-hermanka`.
+**Čeká na uživatele:** uložení CNAME záznamu v Active24 (stav od rána neznámý). Výsledek session ve `web-hermanka` (kam dát odkaz na hru) tahle session nezjišťovala.
 
-**Neověřeno:** plynulost mincí a bankovek na skutečném telefonu (testovací prohlížeč běžel na ~3 snímky/s). Sdílení obrázku přes systémové menu telefonu (testováno jen vytvoření obrázku). Čas „~12:00“ u zadání na stránce „Jak to vzniklo“ je odhad. Meze předávky: nečtené bloky myšlení (86), 3 obrázky od Petry (paleta, 2× Active24) jsou popsané v textu.
+**Neověřeno:** plynulost mincí a bankovek a nové rozložení na skutečném telefonu a počítači (testováno jen v panelu prohlížeče, který běží pomalu). Sdílení obrázku přes systémové menu telefonu. Meze předávky: 26 bloků myšlení se nečte, všechny prompty jsou v kontextu.
 
 ## Další krok
 
@@ -26,7 +26,8 @@
 
 ## Potom
 
-- ~~**Připomínky testerů (7. 12. 2026)**~~ hotové a zveřejněné 7. 12. 2026: u „Někdo přišel / odešel“ popisek „Přidá se / Ubere se 1 člověk“ a číslo jako „teď 3“; během porady „+ Někdo jiný“ přidá člověka z nové role s vlastní sazbou (Ruth); role jde v nastavení odebrat křížkem (Dandy); po ukázce „Spustit na skutečné poradě“ (rovnou naostro se stejnými lidmi) a „Upravit lidi a zkusit další ukázku“ (do nastavení), každé dělá něco jiného (Dandy, Petra).
+- ~~**Připomínky testerů (7. 12. 2026)**~~ hotové a zveřejněné 7. 12. 2026: u „Někdo přišel / odešel“ popisek „Přidá se / Ubere se 1 člověk“ a číslo jako „teď 3“; během porady „+ Někdo jiný“ přidá člověka z nové role s vlastní sazbou (Ruth); role jde v nastavení odebrat křížkem (Dandy); po ukázce „Spustit na skutečné poradě“ (rovnou naostro se stejnými lidmi) a „Upravit lidi a zkusit další ukázku“ (do nastavení), každé dělá něco jiného (Dandy, Petra). Navíc rozložení pro počítač a jemnější písmo (Petra).
+- Stránka „Jak to vzniklo“ zatím nezmiňuje kolo připomínek od testerů (7. 12. odpoledne). Mohlo by to posílit příběh „hra se ladí podle lidí“; jen nápad, Petra nerozhodla.
 - Projít hru na skutečném mobilu (plynulost mincí a bankovek se v omezeném prohlížeči nedala ověřit).
 - ~~Stránka „Jak to vzniklo“~~ (`porada/jak-to-vzniklo.html`): schválená a zveřejněná 7. 12. 2026. Časy jsou z uložených verzí v gitu, „~12:00“ u zadání je odhad.
 - Odkaz na hru z osobního webu (repo `web-hermanka`).

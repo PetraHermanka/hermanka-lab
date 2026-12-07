@@ -44,6 +44,13 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Role s počtem 0 se nezašedí (vypadalo to, že nejdou použít).
   - Stránka „Jak to vzniklo“ (`porada/jak-to-vzniklo.html`): Petřiným hlasem v 1. osobě, čísla, časová osa podle uložených verzí, její citace, kdo co dělal (ona: nápad, vkus, tón, rozhodnutí; AI: kód), co se pokazilo, výzva „Napište mi“. Odkaz na ni je v patičce hry.
   - Sazba u každé role je viditelné políčko k přepsání (Petra: lidé budou chtít sazby měnit).
+- **2026-12-07 – Porada, 3. verze (připomínky testerů Ruth a Dandyho + Petra):**
+  - Během porady „+ Někdo přišel“ → „+ Někdo jiný“: přidá člověka z role, která na poradě není, s vlastním názvem a sazbou (Ruth: dřív šlo přidat jen do existující role). Nejvýš 12 rolí (v nastavení 8).
+  - Role jde v nastavení odebrat křížkem, poslední zůstane (Dandy: jít jen přidat bylo matoucí, i když 0 lidí funguje).
+  - U přišel/odešel popisek „Přidá se / Ubere se 1 člověk“ a u role „teď 3“ (dřívější tester: nebylo jasné, jestli odejde celá skupina).
+  - Po ukázce dvě tlačítka, každé dělá něco jiného (Dandy: „zkuste naostro“ a „Nová porada“ dělaly totéž). Petra chtěla zachovat možnost další ukázky: „Spustit na skutečné poradě“ rovnou spustí ostrou poradu se stejnými lidmi, „Upravit lidi a zkusit další ukázku“ vrátí do nastavení. Zamítnuto: nechat jen jedno tlačítko (nešla by další ukázka). Po skutečné poradě jen „Nová porada“.
+  - Na počítači (šířka od 900 px) nastavení ve dvou sloupcích (nadpis vlevo, role a tlačítka vpravo) a účtenka s tlačítky vedle sebe. Petra: úzký sloupec uprostřed nutil posouvat. Vejde se i na nízký notebook (~650 px výšky). Mobil beze změny.
+  - Text na světlé obrazovce tmavě fialový `#2c2a3c` místo černé `#0b0b0b` a nadpis o stupeň tenčí (Petra: černé písmo je tvrdé, chce jemnější). Účtenka zůstala černá (pokladní tisk).
 - **2026-12-07 – Zaměření:** obecné, lehce mimo Lobbio. Hlavně wow efekt. Nápad „Kolik stojí tahle porada“ Petra hodnotí jako dobrý, chce ale vidět i další (viz `docs/napady.md`).
 
 ## Kde jsme skončili
@@ -54,7 +61,7 @@ Na začátku session si přečti `docs/todo.md` → `## Kde jsme skončili` a na
 
 - **Push:** `gh` má aktivní pracovní účet Lobbia. Pushuj jednorázovým tokenem osobního účtu (postup v `CLAUDE.md` repa `hermanka-workspace`, v této session ověřeno 7. 12. 2026). Veřejné repo a Pages se zakládají přes `$env:GH_TOKEN = gh auth token -u PetraHermanka` jen pro jeden příkaz, `gh auth switch` neměnit.
 - **Lokální náhled drží starou verzi:** prohlížeč si pamatuje `app.js` a `style.css`. Před kontrolou změny stáhnout znovu (`fetch('app.js',{cache:'reload'})` a reload), jinak se zdá, že změna nefunguje.
-- **Panel prohlížeče v aplikaci někdy běží jen na ~3 snímky za vteřinu.** Mince pak visí ve vzduchu. Není to chyba hry; plynulost ověřit na skutečném telefonu.
+- **Panel prohlížeče v aplikaci někdy běží jen na ~3 snímky za vteřinu.** Mince pak visí ve vzduchu. Není to chyba hry; plynulost ověřit na skutečném telefonu. Když je panel skrytý, hlavní smyčka stojí úplně a ukázka sama neskončí: při testu zavolat `endMeeting()` v konzoli.
 - **Canva značku přes AI neotevře** (kontrola proti robotům Cloudflare). Barvy a písmo si říct od Petry (screenshot).
 - **Vlastní doménu v GitHub Pages nastavit až po funkčním DNS**, jinak github.io přesměruje na nefunkční adresu (postup v `docs/todo.md`).
 
