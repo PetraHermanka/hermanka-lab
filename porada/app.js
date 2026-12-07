@@ -694,6 +694,13 @@ $('#share').addEventListener('click', async () => {
   flash(btn, 'Obrázek uložen');
 });
 
+/* ---------- Kontakt: adresa se skládá až v prohlížeči, aby ji nesbíraly spamovací roboty ---------- */
+const MAIL = ['petra.hermanova.handlova', 'gmail.com'];
+document.querySelectorAll('a.mail').forEach((a) => {
+  a.href = `mailto:${MAIL.join('@')}?subject=${encodeURIComponent('Kolik stojí porada – ozývám se')}`;
+  a.title = MAIL.join('@');
+});
+
 /* ---------- Start ---------- */
 renderRoles();
 resize();
