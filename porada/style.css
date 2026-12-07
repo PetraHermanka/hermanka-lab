@@ -155,7 +155,8 @@ h1 {
 }
 .controls button.primary, .actions button.primary { background: var(--ink); color: var(--bg); }
 .controls button.is-on { background: var(--ink); color: var(--bg); }
-.actions button.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.actions button.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-size: 17px; font-weight: 800; }
+.actions button small { display: block; font-size: 13px; font-weight: 400; opacity: .9; }
 
 /* --- Účtenka --- */
 #end { justify-content: flex-start; }

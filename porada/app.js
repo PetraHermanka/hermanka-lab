@@ -584,9 +584,9 @@ function endMeeting() {
   renderReceipt();
   const r = $('#receipt');
   r.style.animation = 'none'; void r.offsetWidth; r.style.animation = '';
-  // po ukázce jedno tlačítko „zkuste to naostro“, po skutečné poradě „Nová porada“ (obě vedou do nastavení)
+  // po ukázce: „naostro“ rovnou spustí skutečnou poradu se stejnými lidmi, druhé tlačítko vrátí do nastavení na další ukázku
   $('#try-real').hidden = !state.demo;
-  $('#again').hidden = state.demo;
+  $('#again').textContent = state.demo ? 'Upravit lidi a zkusit další ukázku' : 'Nová porada';
   show('end');
 }
 
@@ -597,7 +597,7 @@ function backToSetup() {
   show('setup');
 }
 $('#again').addEventListener('click', backToSetup);
-$('#try-real').addEventListener('click', backToSetup);
+$('#try-real').addEventListener('click', () => { backToSetup(); startMeeting(false); });
 
 function shareUrl() {
   return location.protocol.startsWith('http') ? location.origin + location.pathname : '';
