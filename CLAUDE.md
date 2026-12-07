@@ -28,7 +28,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 - **2026-12-07 – Porada, 2. verze (Petřiny připomínky):**
   - Víc rolí najednou (Brigádníci, Tým, Senioři, Vedení + vlastní), každá s počtem a sazbou. Účtenka po rolích.
   - Nehodnotit: pryč razítko „Mohl to být e-mail“, „Akční body: 0“ a shazující hlášky. Hlášky jen konstatují. Razítko je automatické: ZAPLACENO (ostrá porada) / UKÁZKA.
-  - Jasně oddělit ostrou poradu a ukázku: dvě tlačítka s vysvětlením, během porady nápis „Měří se skutečný čas“ / „UKÁZKA · hodina porady za minutu“, ukázka po minutě sama skončí.
+  - Jasně oddělit ostrou poradu a ukázku: dvě tlačítka s vysvětlením, během porady nápis „Měří se skutečný čas“ / „UKÁZKA · hodinová porada za 10 vteřin“. Ukázka jen rychle spočítá hodinovou poradu (Petra: ani minuta, kratší) a sama skončí účtenkou; hlášky během ní se nezobrazují, problikly by.
   - Vzhled podle Petřiny značky: barvy #0b0b0b, #2c2a3c, #f93532, #ead1dc (držet volně, smí se přidat další, jen ne „Claudovská“ béžová s červenou). Písmo Nunito (držet), účtenka má pokladní strojopisné písmo. Nastavení je světle růžové, porada a účtenka tmavě fialové, aby bylo vidět, že to běží.
   - Nunito je přímo v repu ve složce `fonts/` (stažené s Petřiným souhlasem 7. 12. 2026, licence SIL OFL v `fonts/OFL.txt`). Žádné požadavky na cizí servery. Další hračky ho načtou přes `../fonts/fonts.css`.
   - Sazba u každé role je viditelné políčko k přepsání (Petra: lidé budou chtít sazby měnit).

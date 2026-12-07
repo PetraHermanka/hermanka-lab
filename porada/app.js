@@ -27,7 +27,7 @@ function duration(sec) {
 function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
 /* ---------- Stav ---------- */
-const DEMO_SPEED = 60;          // ukázka: hodina za minutu
+const DEMO_SPEED = 360;         // ukázka: hodinová porada za 10 vteřin
 const DEMO_LENGTH = 3600;       // ukázka skončí po hodině porady
 
 const roles = [
@@ -123,14 +123,14 @@ function startMeeting(demo) {
   const mode = $('#mode');
   mode.className = 'mode' + (demo ? ' is-demo' : '');
   mode.innerHTML = demo
-    ? '<b>Ukázka</b> · hodina porady za minutu'
+    ? '<b>Ukázka</b> · hodinová porada za 10 vteřin'
     : '<i class="dot"></i> Měří se skutečný čas porady';
   $('#pause').textContent = 'Pauza';
   $('#pause').classList.remove('is-on');
   closeSheet();
   show('run');
   if (!demo) keepAwake(true);
-  toast(demo ? 'Takhle to vypadá. Za minutu uvidíš účtenku.' : 'Porada začala. Hodně štěstí.');
+  toast(demo ? 'Počítám hodinovou poradu. Účtenka bude za chvilku.' : 'Porada začala. Hodně štěstí.');
 }
 $('#start').addEventListener('click', () => startMeeting(false));
 $('#demo').addEventListener('click', () => startMeeting(true));
@@ -360,7 +360,7 @@ function frame(now) {
     amountEl.textContent = money2.format(state.cost) + ' Kč';
     metaEl.textContent = `${clock(state.elapsed)} · ${lidi(people())} · ${kc(perHour() / 60)}/min`;
 
-    while (state.toastIdx < MILESTONES.length && state.cost >= MILESTONES[state.toastIdx][0]) {
+    while (!state.demo && state.toastIdx < MILESTONES.length && state.cost >= MILESTONES[state.toastIdx][0]) {
       toast(MILESTONES[state.toastIdx][1]); state.toastIdx++;
     }
     if (!state.demo && !state.hourShown && state.elapsed >= 3600) { state.hourShown = true; toast('Hodina za vámi.'); }
@@ -403,7 +403,7 @@ function buildLines() {
   const time = s.startedAt.toLocaleTimeString('cs-CZ', { hour: '2-digit', minute: '2-digit' });
   const L = [
     { t: 'title', text: s.demo ? 'UKÁZKOVÁ ÚČTENKA' : 'ÚČTENKA ZA PORADU' },
-    { t: 'center', text: s.demo ? 'hodina porady za minutu' : `${date} · začátek ${time}` },
+    { t: 'center', text: s.demo ? 'hodinová porada, zrychleně' : `${date} · začátek ${time}` },
     { t: 'hr' },
   ];
   for (const r of roles) {
