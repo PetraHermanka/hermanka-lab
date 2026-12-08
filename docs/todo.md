@@ -2,25 +2,24 @@
 
 ## Kde jsme skončili
 
-**2026-12-08** · session `3b09b01f-5346-455b-afda-b47b3ed2796e` · větev `main` @ `f2a09cb` (+ commit s touto předávkou) · prompty 19/19
+**2026-12-08** · zapsáno ze session webu `c3d1622e-0cac-4351-a8dd-8d87a7954248` (repo `web-hermanka`) · větev `main` @ `679d57e` (+ commit s touto předávkou)
 
-**Na čem se dělalo:** „Kolik stojí porada“ je hotová a veřejná na https://lab.petrahermanova.cz/porada/. Dnes: stránka „Jak to vzniklo“ přestavěná na účtenku s fotkami verzí, hra i stránka převedené na nový brand manuál (tyrkys, krémová, šalvěj, broskev; Bricolage Grotesque + Inter), náhledový obrázek pro LinkedIn, smazané staré písmo Nunito.
+**Na čem se dělalo:** Petřiny připomínky k Poradě: pryč přirovnání ke kávě a jídlu (hlášky během porady, řádek „To je jako …“ na účtence i ve sdíleném textu) a poznámka „Sazby jsou odhad.“ Náhledový obrázek `porada/nahled.png` má řádek „To je jako 52 káv.“ zakrytý přímo v PNG. Vše je nahrané a běží na https://lab.petrahermanova.cz/porada/.
 
-**Rozdělané:** nic, vše hotové, commitnuté a nahrané.
+**Rozdělané:** nic, vše commitnuté a nahrané.
 
-**První krok příště:** vybrat s Petrou další hračku ze zásobníku `docs/napady.md` (Porada je uzavřená). Pokud Petra pošle připomínky ke hře, mají přednost.
+**První krok příště:** obnovit náhled odkazu v https://www.linkedin.com/post-inspector/ (adresa `https://lab.petrahermanova.cz/porada/`), aby LinkedIn přestal ukazovat starý obrázek s kávami. Pak vybrat s Petrou další hračku ze zásobníku `docs/napady.md`.
 
-**Důsledky dnešních rozhodnutí:** každá další hračka v novém brandu (`CLAUDE.md` → Rozhodnutí 2026-12-08: text jen tyrkys na světlém / krémová na tyrkysu, broskev jen na tmavém, žádná červená ani černá, písma z `fonts/`). Každá hračka potřebuje vlastní „Jak to vzniklo“ (ne v šabloně „AI článku“) a vlastní náhledový obrázek 1200×627 s `og:image` (postup focení v `CLAUDE.md` → Záludnosti). Fotky starých verzí na stránce Porady nepřebarvovat.
+**Důsledky dnešních rozhodnutí:** Porada nic s ničím nesrovnává, účtenka končí celkovou částkou a poděkováním (`CLAUDE.md` → Rozhodnutí 2026-12-08 – Porada bez přirovnání). Zdrojové HTML náhledového obrázku se nedochovalo; při další změně obrázku ho vyrobit znovu a zdroj uložit do repa (postup focení v `CLAUDE.md` → Záludnosti). Každá další hračka v novém brandu, s vlastním „Jak to vzniklo“ a náhledovým obrázkem 1200×627.
 
-**Čeká na uživatele:** odkaz na hru z osobního webu (repo `web-hermanka`), přidá Petra sama.
+**Čeká na uživatele:** nic. Odkaz na hru z osobního webu už je (tlačítko „Zahrát si hru“ na petrahermanova.cz).
 
-**Neověřeno:** jak náhledový obrázek skutečně zobrazí LinkedIn (vyzkoušet v https://www.linkedin.com/post-inspector/ s adresou hry). Na telefonu Petra hru vyzkoušela 8. 12., funguje; sdílení obrázku přes menu telefonu výslovně ověřené není. Meze předávky: 82 bloků myšlení a ~87 kB zkrácených výstupů se nečte, všechny prompty jsou v kontextu.
+**Neověřeno:** hra po úpravě nespuštěná v prohlížeči, jen kontrola kódu (`node --check`) a stažení `app.js` z webu. Účtenku si Petra po úpravě prohlédla na webu („jinak vše ok“) ještě s poznámkou o sazbách, finální verzi ne. LinkedIn náhled zatím neobnovený.
 
 ## Potom
 
 - Další hračka ze zásobníku `docs/napady.md`.
-- Odkaz na hru z osobního webu (repo `web-hermanka`), dělá Petra.
-- Zkontrolovat náhled odkazu v LinkedIn Post Inspectoru.
+- Obnovit náhled odkazu v LinkedIn Post Inspectoru (viz První krok).
 
 ## Hotovo
 
