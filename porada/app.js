@@ -7,7 +7,7 @@ const money2 = new Intl.NumberFormat('cs-CZ', { minimumFractionDigits: 2, maximu
 const money0 = new Intl.NumberFormat('cs-CZ', { maximumFractionDigits: 0 });
 const kc = (n) => money0.format(Math.round(n)) + ' Kč';
 
-// České tvary: 1 káva, 2 kávy, 5 káv
+// České tvary: 1 minuta, 2 minuty, 5 minut
 function plural(n, [one, few, many]) {
   if (n === 1) return one;
   if (n >= 2 && n <= 4) return few;
@@ -223,8 +223,6 @@ window.addEventListener('beforeunload', (e) => { if (state.running && !state.dem
 
 /* Hlášky podle částky: jen konstatují, nehodnotí */
 const MILESTONES = [
-  [65, 'Právě to vyšlo na jednu kávu.'],
-  [300, 'Teď už na oběd pro dva.'],
   [1000, 'První tisícovka.'],
   [2500, 'Dva a půl tisíce. Čas letí.'],
   [5000, 'Pět tisíc korun společného času.'],
@@ -499,28 +497,11 @@ function frame(now) {
 }
 
 /* ---------- Účtenka ---------- */
-const THINGS = [ // orientační ceny
-  [65, ['káva', 'kávy', 'káv']],
-  [250, ['pizza', 'pizzy', 'pizz']],
-  [1200, ['nákup na týden', 'nákupy na týden', 'nákupů na týden']],
-  [8000, ['víkend na horách', 'víkendy na horách', 'víkendů na horách']],
-];
 const OUTROS = [
   'Děkujeme za společný čas.',
   'Čas je taky rozpočet.',
   'Účtenku si uschovejte pro plánování příští porady.',
 ];
-
-function compare(cost) {
-  const out = [];
-  const coffee = Math.floor(cost / THINGS[0][0]);
-  if (coffee >= 1) out.push(`${money0.format(coffee)} ${plural(coffee, THINGS[0][1])}`);
-  for (let i = THINGS.length - 1; i > 0; i--) {
-    const n = Math.floor(cost / THINGS[i][0]);
-    if (n >= 1) { out.push(`${money0.format(n)} ${plural(n, THINGS[i][1])}`); break; }
-  }
-  return out;
-}
 
 let receiptLines = [];
 function buildLines() {
@@ -543,14 +524,7 @@ function buildLines() {
   L.push({ t: 'hr' });
   L.push({ t: 'total', l: 'CELKEM', r: kc(s.cost) });
   L.push({ t: 'hr' });
-  const cmp = compare(s.cost);
-  if (cmp.length) {
-    L.push({ t: 'text', text: `To je jako ${cmp[0]}` });
-    if (cmp[1]) L.push({ t: 'text', text: `nebo ${cmp[1]}.` });
-  } else {
-    L.push({ t: 'text', text: 'Ani na kafe. Rychlá porada.' });
-  }
-  L.push({ t: 'note', text: 'Ceny jsou orientační, sazby jsou odhad.' });
+  L.push({ t: 'note', text: 'Sazby jsou odhad.' });
   L.push({ t: 'gap' });
   L.push({ t: 'center', text: OUTROS[Math.floor(Math.random() * OUTROS.length)] });
   return L;
@@ -604,11 +578,9 @@ function shareUrl() {
   return location.protocol.startsWith('http') ? location.origin + location.pathname : '';
 }
 function shareText() {
-  const cmp = compare(state.cost);
   let t = state.demo
     ? `Hodinová porada s ${lidi(people())} by stála ${kc(state.cost)}.`
     : `Tahle porada trvala ${duration(state.elapsed)} a stála ${kc(state.cost)}.`;
-  if (cmp.length) t += ` To je jako ${cmp[0]}.`;
   const url = shareUrl();
   if (url) t += `\n\nSpočítejte si tu svoji: ${url}`;
   return t.replace(/ /g, ' ');
