@@ -8,149 +8,240 @@
   <link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="../fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <meta name="theme-color" content="#ead1dc">
+  <meta name="theme-color" content="#2c2a3c">
   <style>
+    /* Stránka je jedna dlouhá účtenka, stejná jako na konci hry.
+       Fotky jednotlivých verzí jsou k ní „připnuté“ z boku. */
     :root {
-      --bg: #ead1dc; --ink: #2c2a3c; --muted: #5b5469; --line: #cdb3bf;
-      --dark: #2c2a3c; --accent: #f93532;
+      --bg: #2c2a3c; --pink: #ead1dc; --soft: #fbeef4; --dim: #b9adc6;
+      --paper: #ffffff; --ink: #0b0b0b; --muted: #6b6478; --line: #d9d3de;
+      --accent: #f93532;
       --sans: "Nunito", system-ui, sans-serif;
       --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.55 var(--sans); }
-    main { max-width: 680px; margin: 0 auto; padding: 40px 20px 60px; }
+    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.55 var(--sans); }
     a { color: inherit; }
-    .back { font-weight: 700; text-decoration: none; }
+    main { max-width: 700px; margin: 0 auto; padding: 24px 16px 48px; }
+    .back { display: inline-block; font-weight: 700; text-decoration: none; color: var(--pink); margin-bottom: 20px; }
     .back:hover { text-decoration: underline; }
-    h1 { font-weight: 900; font-size: clamp(38px, 9vw, 60px); line-height: 1; letter-spacing: -0.02em; margin: 28px 0 16px; }
-    h2 { font-weight: 900; font-size: 26px; margin: 48px 0 12px; }
-    .lead { font-size: 21px; margin: 0 0 28px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 10px 28px; margin: 0; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
-    .stats div { min-width: 120px; }
-    .stats dt { font-size: 14px; color: var(--muted); }
-    .stats dd { margin: 0; font-weight: 900; font-size: 28px; line-height: 1.1; }
-    .timeline { list-style: none; margin: 0; padding: 0; }
-    .timeline li { display: grid; grid-template-columns: 70px 1fr; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-    .timeline time { font: 700 15px/1.9 var(--mono); color: var(--muted); }
-    .timeline b { display: block; }
-    blockquote { margin: 6px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); font-style: italic; }
-    .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-    .split > div { background: rgba(255,255,255,.5); padding: 16px 18px; }
-    .split h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
-    .split ul { margin: 0; padding-left: 18px; }
-    ul.plain { padding-left: 20px; }
-    ul.plain li { margin-bottom: 8px; }
-    .cta { margin-top: 48px; background: var(--dark); color: #fbeef4; padding: 24px; }
-    .cta p { margin: 0 0 14px; font-size: 21px; font-weight: 800; }
-    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; padding: 10px 18px; font-weight: 800; text-decoration: none; margin: 0 8px 8px 0; }
-    .cta a.ghost { display: inline-block; color: #fbeef4; padding: 10px 4px; font-weight: 700; }
-    footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
-    @media (max-width: 560px) { .split { grid-template-columns: 1fr; } }
+
+    /* ---------- Účtenka ---------- */
+    .receipt {
+      --zz: 9px;
+      display: flow-root; position: relative;
+      background: var(--paper); color: var(--ink);
+      font: 15px/1.55 var(--mono);
+      padding: 28px 22px calc(28px + var(--zz));
+      -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--zz) * 2) 100%;
+              mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--zz) * 2) 100%;
+    }
+    .receipt h1 { font: 700 19px/1.3 var(--mono); letter-spacing: 0.08em; text-align: center; margin: 0; }
+    .c { text-align: center; color: var(--muted); }
+    .receipt hr { clear: both; border: 0; border-top: 2px dashed var(--line); margin: 18px 0; }
+    .receipt h2 { font: 700 15px var(--mono); letter-spacing: 0.08em; margin: 0 0 10px; }
+    .receipt p { margin: 0 0 10px; }
+
+    .item { margin: 0 0 18px; }
+    .item .row { display: flex; gap: 12px; font-weight: 700; }
+    .item time { flex: none; width: 4.2em; color: var(--muted); font-weight: 400; }
+    .item .txt { color: #3d3848; font-size: 14px; }
+    .item time { width: auto; }
+    .break { text-align: center; color: var(--muted); margin: 6px 0 18px; }
+
+    /* Moje poznámky „propiskou“ */
+    .pen {
+      display: block; font: italic 800 20px/1.25 var(--sans); color: var(--accent);
+      transform: rotate(-1.5deg); margin: 8px 0 4px;
+    }
+
+    /* Řádky s tečkami */
+    .dots { display: flex; align-items: baseline; gap: 6px; margin: 0 0 4px; }
+    .dots::after { content: ""; order: 1; flex: 1; border-bottom: 2px dotted var(--line); transform: translateY(-4px); }
+    .dots span:last-child { order: 2; text-align: right; white-space: nowrap; }
+    .total { position: relative; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; margin-top: 10px; }
+    .total b { font-size: 34px; letter-spacing: -0.03em; }
+    .stamp {
+      position: absolute; right: 0; top: 100%; margin-top: 4px;
+      transform: rotate(-9deg);
+      border: 3px solid var(--accent); color: var(--accent); padding: 2px 12px;
+      font: 900 22px/1.15 var(--sans); letter-spacing: 0.05em;
+      opacity: 0.85; mix-blend-mode: multiply;
+    }
+    .who dt { font-weight: 700; }
+    .who dd { margin: 0 0 8px; color: #3d3848; font-size: 14px; }
+    .receipt ul { margin: 0; padding-left: 1.2em; font-size: 14px; color: #3d3848; }
+    .receipt li { margin-bottom: 6px; }
+    .thanks { margin-top: 18px; }
+
+    /* ---------- Připnuté fotky ---------- */
+    .shot { float: right; clear: right; width: 40%; margin: 2px 0 14px 14px; transform: rotate(2deg); }
+    .shot.l { transform: rotate(-2deg); }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; border: 5px solid #fff; box-shadow: 0 6px 18px rgba(20, 16, 34, .35); }
+    .shot figcaption { font: italic 700 13px/1.3 var(--sans); color: var(--muted); margin-top: 6px; text-align: center; }
+    .shot.wide { float: none; width: 100%; margin: 10px 0 4px; transform: rotate(-1deg); }
+    .shot.wide img { aspect-ratio: 8 / 5; }
+
+    /* ---------- Pod účtenkou ---------- */
+    .cta { margin: 40px 0 0; }
+    .cta p { font-size: 22px; font-weight: 800; line-height: 1.3; margin: 0 0 16px; color: var(--pink); }
+    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; padding: 11px 20px; font-weight: 800; text-decoration: none; margin: 0 14px 8px 0; }
+    .cta a.ghost { font-weight: 700; color: var(--pink); }
+    footer { margin-top: 32px; font-size: 14px; color: var(--dim); }
+
+    /* Na počítači: fotky trčí z boku účtenky ven */
+    @media (min-width: 760px) {
+      main { padding-top: 40px; }
+      .receipt { width: 440px; margin-left: 20px; overflow: visible; -webkit-mask: none; mask: none; }
+      .receipt::after { /* zubatý okraj zvlášť, aby nezakrýval fotky */
+        content: ""; position: absolute; left: 0; right: 0; bottom: calc(var(--zz) * -1); height: var(--zz);
+        background: conic-gradient(from 135deg at top, #0000, var(--paper) 1deg 89deg, #0000 90deg) 50% / calc(var(--zz) * 2) 100%;
+      }
+      .receipt { padding-bottom: 28px; margin-bottom: var(--zz); }
+      .item time { width: 4.2em; }
+      .item .txt { margin-left: calc(4.2em + 12px); }
+      .shot { width: 200px; margin: 0 -220px 18px 20px; }
+      .shot figcaption { color: var(--dim); }
+      .shot.wide { float: right; width: 320px; margin: 0 -340px 24px 20px; transform: rotate(-1.5deg); }
+      .cta, footer { margin-left: 20px; max-width: 440px; }
+    }
+    /* Široká obrazovka: fotky střídavě vlevo a vpravo */
+    @media (min-width: 1100px) {
+      main { max-width: 900px; }
+      .back { margin-left: 210px; }
+      .receipt, .cta, footer { margin-left: auto; margin-right: auto; }
+      .shot.l { float: left; clear: left; margin: 0 20px 18px -220px; }
+    }
+    @media (min-width: 760px) and (max-width: 1000px) {
+      .shot { width: 170px; margin-right: -180px; }
+      .shot.wide { width: 230px; margin-right: -240px; }
+    }
   </style>
 </head>
 <body>
   <main>
     <a class="back" href="./">← Zpět na hru</a>
 
-    <h1>Jak to vzniklo</h1>
-    <p class="lead">Nejsem programátorka. Hru jsem vymyslela, zadala a vedla, kód podle mých pokynů napsala AI. Takhle to probíhalo.</p>
+    <article class="receipt">
+      <h1>JAK TO VZNIKLO</h1>
+      <p class="c">hra „Kolik stojí tahle porada?“<br>7. 12. 2026 · Petra Heřmanová</p>
+      <hr>
+      <p>Nejsem programátorka. Hru jsem vymyslela, zadala a vedla. Kód podle mých pokynů napsala AI.</p>
+      <hr>
 
-    <dl class="stats">
-      <div><dt>Od nápadu po zveřejnění</dt><dd>necelá 1,5 h</dd></div>
-      <div><dt>Kol připomínek</dt><dd>11</dd></div>
-      <div><dt>Testerů</dt><dd>2</dd></div>
-      <div><dt>Řádků kódu</dt><dd>~1 100</dd></div>
-      <div><dt>Ručně napsaných</dt><dd>0</dd></div>
-    </dl>
+      <h2>POLOŽKY</h2>
 
-    <h2>Průběh</h2>
-    <ol class="timeline">
-      <li><time>~12:00</time><div>
-        <b>Zadání</b>
-        Chtěla jsem malou hru na LinkedIn, která ukáže, co umím. AI navrhla sedm nápadů, vybrala jsem poradu.
-      </div></li>
-      <li><time>12:37</time><div>
-        <b>První verze</b>
-        Počítadlo peněz, padající mince a účtenka na konci. Fungovalo to. Ale vypadalo to jako tisíc jiných aplikací od AI.
-      </div></li>
-      <li><time>12:51</time><div>
-        <b>Moje značka a víc lidí</b>
-        <blockquote>Písmo a barvy jsou AI slop.</blockquote>
-        Hra dostala barvy a písmo mé značky. Přibyly role s vlastní sazbou, protože na poradě nesedí jen stejní lidé.
-      </div></li>
-      <li><time>12:51</time><div>
-        <b>Nehodnotíme</b>
-        Razítko „Mohl to být e-mail“ bylo vtipné, ale arogantní. Nahradilo ho obyčejné ZAPLACENO a hlášky během porady jen konstatují.
-      </div></li>
-      <li><time>13:02</time><div>
-        <b>Ukázka, nebo ostrá porada?</b>
-        Na první pohled nebylo jasné, kdy se měří skutečný čas. Teď jsou to dvě tlačítka a ukázka spočítá hodinovou poradu za 10 vteřin.
-      </div></li>
-      <li><time>13:09</time><div>
-        <b>Bankovky</b>
-        <blockquote>Mohly by lítat bankovky i s mincemi?</blockquote>
-        Mohly.
-      </div></li>
-      <li><time>13:29</time><div>
-        <b>Zveřejnění</b>
-        Poslední úpravy: kontakt, vykání, odkaz na můj web. Pak šla hra ven.
-      </div></li>
-      <li><time>16:40</time><div>
-        <b>Testeři</b>
-        Odpoledne hru vyzkoušeli Ruth a Dandy. Ruth chtěla během porady přidat člověka, který nepatřil do žádné role. Teď to jde přes „+ Někdo jiný“. Dandymu vadilo, že roli nešlo odebrat a že obě tlačítka po ukázce dělala totéž. Obojí je opravené.
-      </div></li>
-      <li><time>17:11</time><div>
-        <b>Na počítači</b>
-        Úzký sloupec uprostřed obrazovky nutil posouvat. Na počítači je teď nastavení ve dvou sloupcích a vejde se i na nízký notebook.
-      </div></li>
-      <li><time>17:13</time><div>
-        <b>Jemnější písmo</b>
-        Černé písmo působilo tvrdě. Změnilo se na tmavě fialové.
-      </div></li>
-    </ol>
-
-    <h2>Kdo co dělal</h2>
-    <div class="split">
-      <div>
-        <h3>Já</h3>
-        <ul>
-          <li>nápad a výběr</li>
-          <li>vkus: co je hezké a co ne</li>
-          <li>tón: nikoho neshazovat</li>
-          <li>rozhodnutí a kontrola</li>
-        </ul>
+      <div class="item">
+        <div class="row"><time>~12:00</time><span>Zadání</span></div>
+        <p class="txt">Chtěla jsem malou hru na LinkedIn, která ukáže, co umím. AI navrhla sedm nápadů, vybrala jsem poradu.</p>
       </div>
-      <div>
-        <h3>AI</h3>
-        <ul>
-          <li>návrhy nápadů</li>
-          <li>celý kód</li>
-          <li>zkoušení v prohlížeči</li>
-          <li>zveřejnění na internetu</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Testeři</h3>
-        <ul>
-          <li>zkoušeli hru naostro</li>
-          <li>říkali, co je mate</li>
-        </ul>
-      </div>
-    </div>
 
-    <h2>Co se pokazilo</h2>
-    <ul class="plain">
-      <li>AI se nedostala do mé značky v Canvě, zastavila ji ochrana proti robotům. Barvy jsem jí poslala obrázkem.</li>
-      <li>Při zkoušení visely mince ve vzduchu. Testovací prohlížeč běžel jen na 3 snímky za vteřinu. Výsledek: mince teď padají správně i na pomalém telefonu.</li>
-      <li>Razítko na účtence zakrývalo částku. Posunulo se o kousek níž.</li>
-    </ul>
+      <figure class="shot">
+        <img src="vznik/1-prvni-verze.jpg" width="375" height="812" loading="lazy" alt="První verze hry: béžové pozadí, patkové písmo, jedno políčko na počet lidí a jedno na sazbu.">
+        <figcaption>12:37 · první verze</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>12:37</time><span>První verze</span></div>
+        <p class="txt">Počítadlo peněz, padající mince a účtenka na konci. Fungovalo to. Vypadalo to ale jako tisíc jiných aplikací od AI.</p>
+      </div>
 
-    <h2>Čím to je postavené</h2>
-    <ul class="plain">
-      <li>Claude Code od Anthropicu: s ním jsem si o všem povídala a on psal kód.</li>
-      <li>Čisté HTML, CSS a JavaScript. Žádný server, nic se nikam neodesílá.</li>
-      <li>Hosting zdarma na GitHub Pages.</li>
-    </ul>
+      <figure class="shot l">
+        <img src="vznik/2-znacka.jpg" width="375" height="812" loading="lazy" alt="Druhá verze: růžové pozadí, písmo Nunito a seznam rolí s vlastním počtem lidí a sazbou.">
+        <figcaption>12:51 · moje barvy a role</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>12:51</time><span>Moje značka, víc lidí</span></div>
+        <span class="pen">„Písmo a barvy jsou AI slop.“</span>
+        <p class="txt">Hra dostala barvy a písmo mé značky. Přibyly role s vlastní sazbou, protože na poradě nesedí jen stejní lidé.</p>
+      </div>
+
+      <figure class="shot">
+        <img src="vznik/3-razitko.jpg" style="object-position: 50% 12%" width="375" height="812" loading="lazy" alt="Účtenka z první verze s červeným razítkem Mohl to být e-mail, které zakrývá celkovou částku.">
+        <figcaption>razítko, které jsem zrušila (a zakrývalo částku)</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>12:51</time><span>Nehodnotíme</span></div>
+        <p class="txt">Razítko „Mohl to být e-mail“ bylo vtipné, ale arogantní. Nahradilo ho obyčejné ZAPLACENO a hlášky během porady jen konstatují.</p>
+      </div>
+
+      <div class="item">
+        <div class="row"><time>13:02</time><span>Ukázka, nebo ostrá porada?</span></div>
+        <p class="txt">Nebylo jasné, kdy se měří skutečný čas. Teď jsou to dvě tlačítka a ukázka spočítá hodinovou poradu za 10 vteřin.</p>
+      </div>
+
+      <figure class="shot l">
+        <img src="vznik/4-bankovky.jpg" width="375" height="812" loading="lazy" alt="Probíhající ukázka na tmavě fialovém pozadí: částka nahoře, padající mince a bankovky po 100 a 200 korunách.">
+        <figcaption>13:09 · bankovky</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>13:09</time><span>Bankovky</span></div>
+        <span class="pen">„Mohly by lítat bankovky i s mincemi?“</span>
+        <p class="txt">Mohly.</p>
+      </div>
+
+      <div class="item">
+        <div class="row"><time>13:29</time><span>Zveřejnění</span></div>
+        <p class="txt">Kontakt, vykání, odkaz na můj web. Pak šla hra ven.</p>
+      </div>
+
+      <p class="break">· · · odpoledne · · ·</p>
+
+      <figure class="shot">
+        <img src="vznik/5-po-testerech.jpg" style="object-position: 50% 100%" width="375" height="812" loading="lazy" alt="Dnešní účtenka po ukázce: řádky po rolích, razítko UKÁZKA a pod ní dvě tlačítka, Spustit na skutečné poradě a Upravit lidi a zkusit další ukázku.">
+        <figcaption>16:42 · po ukázce dvě různá tlačítka</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>16:40</time><span>Testeři</span></div>
+        <p class="txt">Hru dostalo pět lidí, dva poslali připomínky. Ruth chtěla během porady přidat člověka, který nepatřil do žádné role. Teď to jde přes „+ Někdo jiný“. Dandymu vadilo, že roli nešlo odebrat a že obě tlačítka po ukázce dělala totéž. Obojí je opravené.</p>
+      </div>
+
+      <figure class="shot wide">
+        <img src="vznik/6-pocitac.jpg" width="800" height="500" loading="lazy" alt="Hra na počítači: nadpis vlevo, role a tlačítka vpravo ve druhém sloupci.">
+        <figcaption>17:11 · na počítači ve dvou sloupcích</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>17:11</time><span>Na počítači</span></div>
+        <p class="txt">Úzký sloupec uprostřed obrazovky nutil posouvat. Teď je nastavení ve dvou sloupcích a vejde se i na nízký notebook.</p>
+      </div>
+
+      <div class="item">
+        <div class="row"><time>17:13</time><span>Jemnější písmo</span></div>
+        <p class="txt">Černé písmo působilo tvrdě. Je z něj tmavě fialové.</p>
+      </div>
+
+      <hr>
+      <p class="dots"><span>Od nápadu po zveřejnění</span><span>necelá 1,5 h</span></p>
+      <p class="dots"><span>Kol připomínek</span><span>11</span></p>
+      <p class="dots"><span>Testerů</span><span>5</span></p>
+      <p class="dots"><span>Řádků kódu</span><span>~1 100</span></p>
+      <div class="total"><span>RUČNĚ NAPSANÝCH</span><b>0</b><span class="stamp">HOTOVO</span></div>
+
+      <hr style="margin-top:44px">
+      <h2>KDO CO DĚLAL</h2>
+      <dl class="who">
+        <dt>Já</dt><dd>nápad a výběr, vkus, tón (nikoho neshazovat), rozhodnutí a kontrola</dd>
+        <dt>AI</dt><dd>návrhy nápadů, celý kód, zkoušení v prohlížeči, zveřejnění na internetu</dd>
+        <dt>Testeři</dt><dd>zkoušeli hru naostro a řekli, co je mate</dd>
+      </dl>
+
+      <hr>
+      <h2>CO SE POKAZILO</h2>
+      <ul>
+        <li>AI se nedostala do mé značky v Canvě, zastavila ji ochrana proti robotům. Barvy jsem jí poslala obrázkem.</li>
+        <li>Při zkoušení visely mince ve vzduchu. Testovací prohlížeč běžel jen na 3 snímky za vteřinu. Výsledek: mince teď padají správně i na pomalém telefonu.</li>
+        <li>Razítko na účtence zakrývalo částku. Posunulo se o kousek níž.</li>
+      </ul>
+
+      <hr>
+      <h2>ČÍM TO JE POSTAVENÉ</h2>
+      <ul>
+        <li>Claude Code od Anthropicu: s ním jsem si o všem povídala a on psal kód.</li>
+        <li>Čisté HTML, CSS a JavaScript. Žádný server, nic se nikam neodesílá.</li>
+        <li>Hosting zdarma na GitHub Pages.</li>
+      </ul>
+
+      <p class="c thanks">Děkujeme za společný čas.</p>
+    </article>
 
     <div class="cta">
       <p>Chcete něco podobného pro sebe nebo svůj tým? Interní nástroj, automatizaci, malou aplikaci?</p>
