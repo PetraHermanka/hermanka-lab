@@ -24,7 +24,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 
 - `README.md` – rozcestník: seznam hraček s odkazy.
 - `<nazev-hracky>/` – jedna složka na hračku (`index.html` + případně další soubory a `jak-to-vzniklo.html`).
-- `fonts/` – písmo Nunito společné pro všechny hračky.
+- `fonts/` – písma společná pro všechny hračky: Bricolage Grotesque a Inter (brand od 8. 12. 2026), starší Nunito.
 - `docs/napady.md` – zásobník nápadů.
 - `docs/todo.md` – kde jsme skončili a další kroky.
 
@@ -36,7 +36,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Víc rolí najednou (Brigádníci, Tým, Senioři, Vedení + vlastní), každá s počtem a sazbou. Účtenka po rolích.
   - Nehodnotit: pryč razítko „Mohl to být e-mail“, „Akční body: 0“ a shazující hlášky. Hlášky jen konstatují. Razítko je automatické: ZAPLACENO (ostrá porada) / UKÁZKA.
   - Jasně oddělit ostrou poradu a ukázku: dvě tlačítka s vysvětlením, během porady nápis „Měří se skutečný čas“ / „UKÁZKA · hodinová porada za 10 vteřin“. Ukázka jen rychle spočítá hodinovou poradu (Petra: ani minuta, kratší) a sama skončí účtenkou; hlášky během ní se nezobrazují, problikly by.
-  - Vzhled podle Petřiny značky: barvy #0b0b0b, #2c2a3c, #f93532, #ead1dc (držet volně, smí se přidat další, jen ne „Claudovská“ béžová s červenou). Písmo Nunito (držet), účtenka má pokladní strojopisné písmo. Nastavení je světle růžové, porada a účtenka tmavě fialové, aby bylo vidět, že to běží.
+  - *Barvy a písmo níže přebil nový brand (8. 12. 2026).* Vzhled podle Petřiny značky: barvy #0b0b0b, #2c2a3c, #f93532, #ead1dc (držet volně, smí se přidat další, jen ne „Claudovská“ béžová s červenou). Písmo Nunito (držet), účtenka má pokladní strojopisné písmo. Nastavení je světle růžové, porada a účtenka tmavě fialové, aby bylo vidět, že to běží.
   - Nunito je přímo v repu ve složce `fonts/` (stažené s Petřiným souhlasem 7. 12. 2026, licence SIL OFL v `fonts/OFL.txt`). Žádné požadavky na cizí servery. Další hračky ho načtou přes `../fonts/fonts.css`.
   - Kromě mincí padají i bankovky (stylizované, bez skutečných motivů): jedna pokaždé, když porada „spálí“ další stovku/dvoustovku… podle velikosti porady (zhruba 30 za hodinu). Plachtí jako list a lehnou si na hromadu mincí.
   - Jméno „Petra Heřmanová“ v patičce odkazuje na osobní web https://www.petrahermanova.cz (Petra 7. 12. 2026; zatím jen doména, web se chystá v repu `web-hermanka`), ne na LinkedIn.
@@ -51,6 +51,12 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
   - Po ukázce dvě tlačítka, každé dělá něco jiného (Dandy: „zkuste naostro“ a „Nová porada“ dělaly totéž). Petra chtěla zachovat možnost další ukázky: „Spustit na skutečné poradě“ rovnou spustí ostrou poradu se stejnými lidmi, „Upravit lidi a zkusit další ukázku“ vrátí do nastavení. Zamítnuto: nechat jen jedno tlačítko (nešla by další ukázka). Po skutečné poradě jen „Nová porada“.
   - Na počítači (šířka od 900 px) nastavení ve dvou sloupcích (nadpis vlevo, role a tlačítka vpravo) a účtenka s tlačítky vedle sebe. Petra: úzký sloupec uprostřed nutil posouvat. Vejde se i na nízký notebook (~650 px výšky). Mobil beze změny.
   - Text na světlé obrazovce tmavě fialový `#2c2a3c` místo černé `#0b0b0b` a nadpis o stupeň tenčí (Petra: černé písmo je tvrdé, chce jemnější). Účtenka zůstala černá (pokladní tisk).
+- **2026-12-08 – Nový brand manuál** (https://claude.ai/artifact/81YcCRR5AiFgzC2rSrSzV5): hra i „Jak to vzniklo“ mu odpovídají. Platí i pro další hračky.
+  - Barvy: lesní tyrkys #0f3d3e, krémová #fff4ea, šalvěj #cfe3dc, broskev #ffb38a. Text jen tyrkys na světlém, nebo krémová na tyrkysu. Broskev jen na tmavém (čísla, tlačítka), šalvěj jen jako plocha. Žádná červená ani černá ze staré palety.
+  - Písmo: Bricolage Grotesque na nadpisy (užší, `wdth` 85–88), Inter na text, účtenka dál pokladní strojopis. Obě písma stažená s Petřiným souhlasem do `fonts/` (licence `OFL-bricolage.txt`, `OFL-inter.txt`). Nunito v repu zatím zůstává, nepoužívá se (smazat jen se souhlasem).
+  - Hra: nastavení krémové, porada a účtenka tmavě tyrkysové, účtenka na krémovém papíře. Razítko ZAPLACENO/UKÁZKA tyrkysové (Petra). Velká částka během porady broskvová. Tlačítka zaoblená.
+  - Mince zůstaly realistické (obrázky skutečných peněz), bankovky jsou v šalvěji a broskvi (Petra).
+  - „Jak to vzniklo“: Petřiny citace zvýrazněné šalvějí místo červené propisky. Nová položka „8. 12. Nový brand“ s fotkou. Fotky starých verzí zůstávají, jak tehdy vypadaly.
 - **2026-12-07 – Zaměření:** obecné, lehce mimo Lobbio. Hlavně wow efekt. Nápad „Kolik stojí tahle porada“ Petra hodnotí jako dobrý, chce ale vidět i další (viz `docs/napady.md`).
 
 ## Kde jsme skončili

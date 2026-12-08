@@ -5,25 +5,26 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Jak vznikla hra Kolik stojí tahle porada?</title>
   <meta name="description" content="Hra za dvě a půl hodiny práce, i s úpravami podle testerů. Nejsem programátorka, kód napsala AI podle mých pokynů.">
-  <link rel="preload" href="../fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../fonts/nunito-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../fonts/fonts.css">
-  <meta name="theme-color" content="#2c2a3c">
+  <meta name="theme-color" content="#0f3d3e">
   <style>
     /* Stránka je jedna dlouhá účtenka, stejná jako na konci hry.
        Fotky jednotlivých verzí jsou k ní „připnuté“ z boku. */
+    /* Barvy a písmo podle brand manuálu (prosinec 2026) */
     :root {
-      --bg: #2c2a3c; --pink: #ead1dc; --soft: #fbeef4; --dim: #b9adc6;
-      --paper: #ffffff; --ink: #0b0b0b; --muted: #6b6478; --line: #d9d3de;
-      --accent: #f93532;
-      --sans: "Nunito", system-ui, sans-serif;
+      --bg: #0f3d3e; --cream: #fff4ea; --sage: #cfe3dc; --peach: #ffb38a;
+      --paper: #fff4ea; --ink: #0f3d3e; --muted: rgba(15, 61, 62, .78); --line: rgba(15, 61, 62, .3);
+      --head: "Bricolage Grotesque", system-ui, sans-serif;
+      --sans: "Inter", system-ui, sans-serif;
       --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--bg); color: var(--soft); font: 17px/1.55 var(--sans); }
+    body { margin: 0; background: var(--bg); color: var(--cream); font: 17px/1.55 var(--sans); }
     a { color: inherit; }
     main { max-width: 700px; margin: 0 auto; padding: 24px 16px 48px; }
-    .back { display: inline-block; font-weight: 700; text-decoration: none; color: var(--pink); margin-bottom: 20px; }
+    .back { display: inline-block; font-weight: 700; text-decoration: none; color: var(--cream); margin-bottom: 20px; }
     .back:hover { text-decoration: underline; }
 
     /* ---------- Účtenka ---------- */
@@ -45,14 +46,15 @@
     .item { margin: 0 0 18px; }
     .item .row { display: flex; gap: 12px; font-weight: 700; }
     .item time { flex: none; width: 4.2em; color: var(--muted); font-weight: 400; }
-    .item .txt { color: #3d3848; font-size: 14px; }
+    .item .txt { color: var(--muted); font-size: 14px; }
     .item time { width: auto; }
     .break { text-align: center; color: var(--muted); margin: 6px 0 18px; }
 
-    /* Moje poznámky „propiskou“ */
+    /* Moje poznámky: zvýrazněné šalvějí jako fixou */
     .pen {
-      display: block; font: italic 800 20px/1.25 var(--sans); color: var(--accent);
-      transform: rotate(-1.5deg); margin: 8px 0 4px;
+      display: inline-block; font: 700 20px/1.25 var(--head); color: var(--ink);
+      background: var(--sage); padding: 2px 8px; border-radius: 6px;
+      transform: rotate(-1.2deg); margin: 8px 0 6px;
     }
 
     /* Řádky s tečkami */
@@ -64,30 +66,30 @@
     .stamp {
       position: absolute; right: 0; top: 100%; margin-top: 4px;
       transform: rotate(-9deg);
-      border: 3px solid var(--accent); color: var(--accent); padding: 2px 12px;
-      font: 900 22px/1.15 var(--sans); letter-spacing: 0.05em;
+      border: 3px solid var(--ink); color: var(--ink); padding: 2px 12px;
+      font: 800 22px/1.15 var(--head); letter-spacing: 0.05em;
       opacity: 0.85; mix-blend-mode: multiply;
     }
     .who dt { font-weight: 700; }
-    .who dd { margin: 0 0 8px; color: #3d3848; font-size: 14px; }
-    .receipt ul { margin: 0; padding-left: 1.2em; font-size: 14px; color: #3d3848; }
+    .who dd { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+    .receipt ul { margin: 0; padding-left: 1.2em; font-size: 14px; color: var(--muted); }
     .receipt li { margin-bottom: 6px; }
     .thanks { margin-top: 18px; }
 
     /* ---------- Připnuté fotky ---------- */
     .shot { float: right; clear: right; width: 40%; margin: 2px 0 14px 14px; transform: rotate(2deg); }
     .shot.l { transform: rotate(-2deg); }
-    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; border: 5px solid #fff; box-shadow: 0 6px 18px rgba(20, 16, 34, .35); }
-    .shot figcaption { font: italic 700 13px/1.3 var(--sans); color: var(--muted); margin-top: 6px; text-align: center; }
+    .shot img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 0; border: 5px solid var(--cream); border-radius: 4px; box-shadow: 0 6px 18px rgba(4, 22, 22, .4); }
+    .shot figcaption { font: 600 13px/1.3 var(--sans); color: var(--muted); margin-top: 6px; text-align: center; }
     .shot.wide { float: none; width: 100%; margin: 10px 0 4px; transform: rotate(-1deg); }
     .shot.wide img { aspect-ratio: 8 / 5; }
 
     /* ---------- Pod účtenkou ---------- */
     .cta { margin: 40px 0 0; }
-    .cta p { font-size: 22px; font-weight: 800; line-height: 1.3; margin: 0 0 16px; color: var(--pink); }
-    .cta a.btn { display: inline-block; background: var(--accent); color: #fff; padding: 11px 20px; font-weight: 800; text-decoration: none; margin: 0 14px 8px 0; }
-    .cta a.ghost { font-weight: 700; color: var(--pink); }
-    footer { margin-top: 32px; font-size: 14px; color: var(--dim); }
+    .cta p { font: 700 24px/1.25 var(--head); margin: 0 0 18px; color: var(--cream); }
+    .cta a.btn { display: inline-block; background: var(--peach); color: var(--ink); padding: 13px 26px; border-radius: 999px; font-weight: 600; text-decoration: none; margin: 0 16px 8px 0; }
+    .cta a.ghost { font-weight: 600; color: var(--cream); }
+    footer { margin-top: 32px; font-size: 14px; color: var(--sage); }
 
     /* Na počítači: fotky trčí z boku účtenky ven */
     @media (min-width: 760px) {
@@ -101,7 +103,7 @@
       .item time { width: 4.2em; }
       .item .txt { margin-left: calc(4.2em + 12px); }
       .shot { width: 200px; margin: 0 -220px 18px 20px; }
-      .shot figcaption { color: var(--dim); }
+      .shot figcaption { color: var(--sage); }
       .shot.wide { float: right; width: 320px; margin: 0 -340px 24px 20px; transform: rotate(-1.5deg); }
       .cta, footer { margin-left: 20px; max-width: 440px; }
     }
@@ -209,8 +211,17 @@
         <p class="txt">Černé písmo působilo tvrdě. Je z něj tmavě fialové.</p>
       </div>
 
+      <figure class="shot l">
+        <img src="vznik/7-novy-brand.jpg" width="750" height="1624" loading="lazy" alt="Hra v novém brandu: krémová účtenka na tmavě tyrkysovém pozadí, tyrkysové razítko UKÁZKA a broskvové tlačítko Spustit na skutečné poradě.">
+        <figcaption>8. 12. · nový brand</figcaption>
+      </figure>
+      <div class="item">
+        <div class="row"><time>8. 12.</time><span>Nový brand</span></div>
+        <p class="txt">Druhý den jsem měla nový brand manuál: lesní tyrkys, krémová, šalvěj a broskev, písma Bricolage Grotesque a Inter. Hra i tahle stránka se mu přizpůsobily.</p>
+      </div>
+
       <hr>
-      <p class="dots"><span>Od nápadu po zveřejnění</span><span>necelá 1,5 h</span></p>
+      <p class="dots"><span>Do zveřejnění</span><span>necelá 1,5 h</span></p>
       <p class="dots"><span>Celkem i s úpravami</span><span>2,5 h</span></p>
       <p class="dots"><span>Kol připomínek</span><span>11</span></p>
       <p class="dots"><span>Testerů</span><span>5</span></p>

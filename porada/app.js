@@ -59,7 +59,7 @@ function renderRoles() {
         <output>${r.count}</output>
         <button type="button" data-d="1" aria-label="Přidat">+</button>
       </div>
-      <label class="role-rate">sazba <input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Hodinová sazba: ${esc(r.name)}"> Kč/h na osobu</label>
+      <label class="role-rate">sazba <input type="number" inputmode="numeric" min="0" max="20000" step="50" value="${r.rate}" aria-label="Hodinová sazba: ${esc(r.name)}"> <span class="unit">Kč/h<br> na osobu</span></label>
       ${roles.length > 1 ? `<button type="button" class="role-del" aria-label="Odebrat roli ${esc(r.name)}" title="Odebrat roli">×</button>` : ''}
     </div>`).join('');
   $('#add-role').hidden = roles.length >= SETUP_ROLES;
@@ -369,9 +369,10 @@ function substep() {
 
 /* ---------- Bankovky: padají jako list, při každé další „stovce“ (podle velikosti porady) ---------- */
 const NOTES = [100, 200, 500, 1000, 2000, 5000];
-const NOTE_COLOR = { // stylizované barvy, žádné skutečné motivy bankovek
-  100: '#3f9a96', 200: '#e08a2e', 500: '#c0533f', 1000: '#7d5bb0', 2000: '#a99a3a', 5000: '#5f7d8f',
+const NOTE_COLOR = { // stylizované, v barvách brandu (šalvěj a broskev), žádné skutečné motivy bankovek
+  100: '#cfe3dc', 200: '#ffb38a', 500: '#cfe3dc', 1000: '#ffb38a', 2000: '#cfe3dc', 5000: '#ffb38a',
 };
+const NOTE_INK = '#0f3d3e', NOTE_PAPER = '#fff4ea';
 const notes = [];
 const noteSprites = {};
 let noteStep = 100, nextNoteAt = 100;
@@ -385,15 +386,15 @@ function makeNote(d) {
   g.scale(DPR, DPR);
   const col = NOTE_COLOR[d];
   g.fillStyle = col; g.fillRect(0, 0, w, h);
-  g.fillStyle = 'rgba(255,255,255,.72)'; g.fillRect(h * 0.08, h * 0.08, w - h * 0.16, h - h * 0.16);
-  g.strokeStyle = col; g.globalAlpha = 0.35; g.lineWidth = 1;
+  g.fillStyle = NOTE_PAPER; g.fillRect(h * 0.08, h * 0.08, w - h * 0.16, h - h * 0.16);
+  g.strokeStyle = NOTE_INK; g.globalAlpha = 0.18; g.lineWidth = 1;
   for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(w * 0.3, h / 2, h * 0.12 + i * h * 0.05, h * 0.3, 0, 0, Math.PI * 2); g.stroke(); }
   g.globalAlpha = 1;
-  g.fillStyle = col;
-  g.font = `900 ${Math.round(h * 0.42)}px Nunito, system-ui, sans-serif`;
+  g.fillStyle = NOTE_INK;
+  g.font = `800 ${Math.round(h * 0.42)}px "Bricolage Grotesque", system-ui, sans-serif`;
   g.textAlign = 'right'; g.textBaseline = 'alphabetic';
   g.fillText(String(d), w - h * 0.2, h * 0.58);
-  g.font = `800 ${Math.round(h * 0.2)}px Nunito, system-ui, sans-serif`;
+  g.font = `700 ${Math.round(h * 0.2)}px Inter, system-ui, sans-serif`;
   g.fillText('KČ', w - h * 0.2, h * 0.82);
   return off;
 }
@@ -637,7 +638,7 @@ function receiptImage() {
   const C = {
     bg: cssVar('--bg'), head: cssVar('--ink'), foot: cssVar('--muted'),
     ink: cssVar('--ink', $('#receipt')), muted: cssVar('--muted', $('#receipt')),
-    line: cssVar('--line', $('#receipt')), paper: cssVar('--receipt'), accent: cssVar('--accent'),
+    line: cssVar('--line', $('#receipt')), paper: cssVar('--receipt'), stamp: cssVar('--stamp'),
   };
   const c = document.createElement('canvas');
   c.width = IW; c.height = IH;
@@ -653,7 +654,7 @@ function receiptImage() {
   const mono = cssVar('--mono');
   const head = cssVar('--head');
   g.fillStyle = C.head;
-  g.font = `900 80px ${head}`;
+  g.font = `800 80px ${head}`;
   g.textAlign = 'left'; g.textBaseline = 'alphabetic';
   g.fillText('Kolik stojí', 90, 150);
   g.fillText('tahle porada?', 90, 232);
@@ -701,10 +702,10 @@ function receiptImage() {
 
   // razítko
   g.save();
-  g.font = `900 44px ${cssVar('--sans')}`;
+  g.font = `800 44px ${head}`;
   const sw = g.measureText(stampText()).width + 44;
   g.translate(R - sw / 2 - 18, totalY + 96); g.rotate(-10 * Math.PI / 180);
-  g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = C.accent;
+  g.globalAlpha = 0.85; g.strokeStyle = g.fillStyle = C.stamp;
   g.textAlign = 'center'; g.textBaseline = 'middle';
   g.lineWidth = 6; g.strokeRect(-sw / 2, -36, sw, 72);
   g.fillText(stampText(), 0, 3);
