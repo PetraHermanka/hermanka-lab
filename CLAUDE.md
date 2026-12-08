@@ -7,7 +7,7 @@ Repo patří osobnímu účtu GitHub **PetraHermanka**, ne organizaci Lobbio. Ob
 ## Adresy
 
 - Repo: https://github.com/PetraHermanka/hermanka-lab
-- Hry: https://petrahermanka.github.io/hermanka-lab/ (Kolik stojí porada: `/porada/`)
+- Hry: https://lab.petrahermanova.cz/ (Kolik stojí porada: `/porada/`). Stará adresa petrahermanka.github.io/hermanka-lab/ na ni přesměruje.
 
 ## Zásady
 
