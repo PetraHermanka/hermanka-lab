@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#ead1dc">
   <style>
     :root {
-      --bg: #ead1dc; --ink: #0b0b0b; --muted: #5b5469; --line: #cdb3bf;
+      --bg: #ead1dc; --ink: #2c2a3c; --muted: #5b5469; --line: #cdb3bf;
       --dark: #2c2a3c; --accent: #f93532;
       --sans: "Nunito", system-ui, sans-serif;
       --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
@@ -34,7 +34,7 @@
     .timeline time { font: 700 15px/1.9 var(--mono); color: var(--muted); }
     .timeline b { display: block; }
     blockquote { margin: 6px 0 0; padding-left: 12px; border-left: 3px solid var(--accent); font-style: italic; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .split { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
     .split > div { background: rgba(255,255,255,.5); padding: 16px 18px; }
     .split h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
     .split ul { margin: 0; padding-left: 18px; }
@@ -57,8 +57,9 @@
 
     <dl class="stats">
       <div><dt>Od nápadu po zveřejnění</dt><dd>necelá 1,5 h</dd></div>
-      <div><dt>Kol připomínek</dt><dd>7</dd></div>
-      <div><dt>Řádků kódu</dt><dd>~1 000</dd></div>
+      <div><dt>Kol připomínek</dt><dd>11</dd></div>
+      <div><dt>Testerů</dt><dd>2</dd></div>
+      <div><dt>Řádků kódu</dt><dd>~1 100</dd></div>
       <div><dt>Ručně napsaných</dt><dd>0</dd></div>
     </dl>
 
@@ -94,6 +95,18 @@
         <b>Zveřejnění</b>
         Poslední úpravy: kontakt, vykání, odkaz na můj web. Pak šla hra ven.
       </div></li>
+      <li><time>16:40</time><div>
+        <b>Testeři</b>
+        Odpoledne hru vyzkoušeli Ruth a Dandy. Ruth chtěla během porady přidat člověka, který nepatřil do žádné role. Teď to jde přes „+ Někdo jiný“. Dandymu vadilo, že roli nešlo odebrat a že obě tlačítka po ukázce dělala totéž. Obojí je opravené.
+      </div></li>
+      <li><time>17:11</time><div>
+        <b>Na počítači</b>
+        Úzký sloupec uprostřed obrazovky nutil posouvat. Na počítači je teď nastavení ve dvou sloupcích a vejde se i na nízký notebook.
+      </div></li>
+      <li><time>17:13</time><div>
+        <b>Jemnější písmo</b>
+        Černé písmo působilo tvrdě. Změnilo se na tmavě fialové.
+      </div></li>
     </ol>
 
     <h2>Kdo co dělal</h2>
@@ -114,6 +127,13 @@
           <li>celý kód</li>
           <li>zkoušení v prohlížeči</li>
           <li>zveřejnění na internetu</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Testeři</h3>
+        <ul>
+          <li>zkoušeli hru naostro</li>
+          <li>říkali, co je mate</li>
         </ul>
       </div>
     </div>
@@ -138,7 +158,7 @@
       <a class="ghost" href="./">Zkusit hru</a>
     </div>
 
-    <footer><a href="https://www.petrahermanova.cz">Petra Heřmanová</a> · 7. 12. 2026</footer>
+    <footer><a href="https://www.petrahermanova.cz">Petra Heřmanová</a> · 7. 12. 2026, aktualizováno 8. 12. 2026</footer>
   </main>
   <script>
     // adresa se skládá až v prohlížeči, aby ji nesbíraly spamovací roboty
