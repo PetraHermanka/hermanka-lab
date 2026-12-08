@@ -524,7 +524,6 @@ function buildLines() {
   L.push({ t: 'hr' });
   L.push({ t: 'total', l: 'CELKEM', r: kc(s.cost) });
   L.push({ t: 'hr' });
-  L.push({ t: 'note', text: 'Sazby jsou odhad.' });
   L.push({ t: 'gap' });
   L.push({ t: 'center', text: OUTROS[Math.floor(Math.random() * OUTROS.length)] });
   return L;
