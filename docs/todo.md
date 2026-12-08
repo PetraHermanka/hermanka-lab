@@ -19,7 +19,7 @@
 ## Další krok
 
 1. **Vlastní adresa `lab.petrahermanova.cz`** (celé repo, hry pak na `lab.petrahermanova.cz/<hra>/`). Doménu spravuje Active24. Petra ji založila 7. 12. 2026 odpoledne a v registru .cz ještě nebyla, Active24 proto hlásilo chybu „DnsRecord model s id=petrahermanova.cz nenalezen“. Registrace nové domény trvá minuty až hodiny.
-   1. Petra v Active24 (Služby → petrahermanova.cz → DNS → CNAME) uloží záznam: pro adresu `lab`, cílová adresa `petrahermanka.github.io.`, TTL 600. Formulář už jednou vyplnila, jen nešel uložit.
+   1. ~~Záznam v Active24~~ **Hotovo 8. 12. 2026, ale jinak:** DNS domény se převádí do Cloudflare (v Active24 nastavené jmenné servery `amit.ns.cloudflare.com` a `keira.ns.cloudflare.com`, DNSSEC smazaný). V Cloudflare je záznam CNAME `lab` → `petrahermanka.github.io` se šedým obláčkem (DNS only, jinak GitHub nevydá HTTPS certifikát). Platit začne, až Cloudflare doménu aktivuje (pošle e-mail).
    2. Ověřit, že záznam platí: `https://dns.google/resolve?name=lab.petrahermanova.cz&type=CNAME`.
    3. Teprve pak přidat do repa soubor `CNAME` s textem `lab.petrahermanova.cz`, nastavit vlastní doménu v GitHub Pages a zapnout „Enforce HTTPS“. **Ne dřív:** adresa github.io by jinak přesměrovávala na nefunkční doménu a hra by byla nedostupná.
    4. Upravit adresy v `README.md` a `CLAUDE.md` (sekce Adresy).
